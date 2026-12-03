@@ -26,7 +26,7 @@ TqSdk Skill 可以教模型怎么使用 API、怎么写脚本。没有行情权�
   -> 模型结合已有工具完成任务
 ```
 
-依次看 [SkillLibrary](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/skills.py)、[TaskService.prepare/run](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tasks.py) 和 [build_agent](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/engine/factory.py)。
+依次看 [SkillLibrary](tide/agent-service/src/tide_agent/skills.py)、[TaskService.prepare/run](tide/agent-service/src/tide_agent/tasks.py) 和 [build_agent](tide/agent-service/src/tide_agent/engine/factory.py)。
 
 保留完整目录是为了让 `SKILL.md` 的相对引用仍然有效。只把首页文字复制进数据库，会丢掉参考资料和脚本之间的关系。任务保存版本，是为了避免任务排队后技能被替换，实际执行与用户选中内容不一致。
 
@@ -42,7 +42,7 @@ TqSdk Skill 可以教模型怎么使用 API、怎么写脚本。没有行情权�
 
 ## 4. 输入框里的 `/` 和 `@` 是产品交互
 
-读 [TaskComposer.jsx](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/components/TaskComposer.jsx) 的 `choices` 与 `selectReference`：
+读 [TaskComposer.jsx](tide/frontend/src/features/assistant/components/TaskComposer.jsx) 的 `choices` 与 `selectReference`：
 
 - 选择 Skill 会把 ID 加入对话的技能选择，供下一次提交使用。
 - 选择研究入口会导航到相应研究工具界面，不等于已经发送问题或执行工具。
@@ -52,9 +52,9 @@ TqSdk Skill 可以教模型怎么使用 API、怎么写脚本。没有行情权�
 
 ## 5. MCP：框架适配和产品接入是两层工作
 
-当前依赖中有 `langchain-mcp-adapters`，[test_engine.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_engine.py) 也用内存 MCP Server 验证过工具适配、中断和恢复。这证明基座能接 MCP 工具。
+当前依赖中有 `langchain-mcp-adapters`，[test_engine.py](tide/agent-service/tests/test_engine.py) 也用内存 MCP Server 验证过工具适配、中断和恢复。这证明基座能接 MCP 工具。
 
-但生产路径还没有完整实现外部 MCP 的连接生命周期和工具装配，[localAgent.validateSnapshot](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.ts) 会拒绝外部 MCP 选择。设置界面里存在配置，并不代表远端工具已经进入 `build_agent(tools=...)`。
+但生产路径还没有完整实现外部 MCP 的连接生命周期和工具装配，[localAgent.validateSnapshot](tide/frontend/src/features/assistant/api/localAgent.ts) 会拒绝外部 MCP 选择。设置界面里存在配置，并不代表远端工具已经进入 `build_agent(tools=...)`。
 
 如果之后接入，至少要让下面的运行链路成立：
 

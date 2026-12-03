@@ -1,0 +1,25 @@
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+  gap: 12px;
+}
+.setting-row strong {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.setting-row p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+.settings-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--text-base);
+  margin-top: 18px;
+}

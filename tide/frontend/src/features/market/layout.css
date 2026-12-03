@@ -1,0 +1,413 @@
+.market-page {
+  height: calc(100dvh - 54px);
+  min-height: 660px;
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+.market-page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.market-page-toolbar .detail-back {
+  padding: 0;
+  white-space: nowrap;
+}
+.market-page-toolbar .heading-actions {
+  gap: 6px;
+  padding: 0;
+}
+.market-page-toolbar .button {
+  min-height: 29px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.market-page-toolbar .selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.market-page > .data-state {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.market-page > .data-state > .data-state-notice {
+  flex-shrink: 0;
+}
+.market-page .market-strip {
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.market-page .market-card {
+  padding: 10px 13px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.market-page .market-card:last-child {
+  border-right: 0;
+}
+.market-page .market-card:hover {
+  background: var(--raised);
+}
+.market-page .market-card.chosen {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.market-page .market-card-body {
+  margin-top: 6px;
+}
+.market-page .market-card .quote-number {
+  font-size: 18px;
+}
+.market-page .market-card .change {
+  font-size: 12px;
+}
+.market-page .market-card .change small {
+  display: none;
+}
+.market-page .workspace.detail-workspace {
+  grid-template-columns: var(--watchlist-width) 7px minmax(0, 1fr);
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.market-page .detail-workspace.with-research {
+  grid-template-columns: var(--watchlist-width) 7px minmax(0, 1fr) 7px var(
+      --research-width
+    );
+}
+.market-page .detail-workspace.without-watchlist {
+  grid-template-columns: minmax(0, 1fr);
+}
+.market-page .detail-workspace.without-watchlist.with-research {
+  grid-template-columns: minmax(0, 1fr) 7px var(--research-width);
+}
+.market-page .detail-workspace.focus-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+.market-left-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--raised);
+  overflow-y: auto;
+}
+.market-left-sidebar .panel {
+  border: 0;
+  border-radius: 0;
+}
+.market-left-sidebar .watchlist {
+  flex: 1;
+  min-height: 220px;
+  background: transparent;
+}
+.market-left-sidebar .panel-heading {
+  padding: 7px 12px;
+  flex-shrink: 0;
+}
+.market-left-sidebar .panel-heading h2 {
+  font-size: 14px;
+}
+.market-left-sidebar .watchlist-items {
+  overflow-y: auto;
+  min-height: 70px;
+  scrollbar-width: thin;
+}
+.market-left-sidebar .market-watchlist-select {
+  margin: 0 10px 7px;
+  width: calc(100% - 20px);
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.market-left-sidebar .search-field {
+  height: 32px;
+  margin: 0 10px;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.market-left-sidebar .search-field input {
+  font-size: 12px;
+}
+.watchlist-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.watchlist-category select {
+  min-width: 0;
+  flex: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--secondary);
+  font: inherit;
+}
+.market-left-sidebar .watchlist-columns {
+  padding: 5px 12px;
+}
+.market-left-sidebar .contract-row {
+  padding: 8px 12px;
+}
+.market-left-sidebar .contract-name strong,
+.market-left-sidebar .contract-quote strong {
+  font-size: 13px;
+}
+.market-left-sidebar .contract-name,
+.market-left-sidebar .contract-quote {
+  gap: 1px;
+}
+.market-left-sidebar .contract-quote > span {
+  font-size: 12px;
+}
+.market-left-sidebar .contract-name small {
+  font-size: 11px;
+}
+.market-left-sidebar .contract-name {
+  min-width: 0;
+  margin-right: 6px;
+}
+.market-left-sidebar .contract-name strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.market-left-sidebar .market-ai-inline {
+  top: auto;
+  right: auto;
+  left: 68px;
+  bottom: 7px;
+  transform: none;
+  padding: 0 4px;
+  font-size: 10px;
+}
+.market-left-sidebar .watchlist-footer {
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+.market-left-sidebar .orderbook-panel {
+  flex-shrink: 0;
+  border-top: 1px solid var(--line);
+  max-height: 55%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.market-left-sidebar .orderbook-header {
+  padding: 9px 12px;
+  flex-wrap: wrap;
+}
+.market-left-sidebar .orderbook-header h2 {
+  font-size: 13px;
+}
+.market-left-sidebar .depth-toolbar {
+  padding: 0 12px 6px;
+}
+.market-left-sidebar .depth-columns,
+.market-left-sidebar .depth-row {
+  padding: 2px 12px;
+  grid-template-columns: 30px 1fr 35px;
+  gap: 4px;
+}
+.market-left-sidebar .depth-row {
+  min-height: 22px;
+  font-size: 12px;
+}
+.market-left-sidebar .depth-row > span:last-child {
+  font-size: 11px;
+}
+.market-left-sidebar .depth-bar {
+  height: 18px;
+}
+.market-left-sidebar .depth-spread {
+  padding: 5px 12px;
+  margin: 3px 0;
+}
+.market-left-sidebar .orderbook-summary {
+  margin: 7px 12px;
+  padding-top: 6px;
+  gap: 5px 10px;
+}
+.market-left-sidebar .orderbook-summary div {
+  gap: 1px;
+}
+.market-left-sidebar .orderbook-summary strong {
+  font-size: 12px;
+}
+.market-left-sidebar .orderbook-foot {
+  padding: 5px 12px;
+}
+.market-page .market-main {
+  gap: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.market-page .market-main > .panel {
+  border: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.market-page .market-main > .chart-panel {
+  height: 100%;
+  min-height: min-content;
+  display: flex;
+  flex-direction: column;
+}
+.market-page .market-main > .contract-information {
+  border-top: 1px solid var(--line);
+}
+.market-page .instrument-header {
+  padding: 14px 16px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.market-page .instrument-title h2 {
+  font-size: 21px;
+}
+.market-page .instrument-price > strong {
+  font-size: 27px;
+}
+.market-page .instrument-stats {
+  padding: 0 16px 12px;
+  gap: 6px;
+}
+.market-page .instrument-stats > div {
+  gap: 2px;
+}
+.market-page .instrument-stats span {
+  font-size: 12px;
+}
+.market-page .instrument-actions {
+  gap: 5px;
+}
+.market-page .instrument-actions > button {
+  white-space: nowrap;
+}
+.market-page .market-ai-button {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.market-page .chart-toolbar {
+  padding: 7px 12px;
+}
+.market-page .period-tabs {
+  flex-wrap: wrap;
+}
+.market-page .period-tabs button {
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.market-page .chart-selection-toolbar {
+  padding: 0;
+  gap: 6px;
+}
+.market-page .chart-selection-toolbar .button {
+  min-height: 27px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+.market-page .indicator-toggle-group button {
+  min-height: 25px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.market-page .analysis-legend {
+  padding-top: 7px;
+  min-height: 30px;
+}
+.market-page .detail-sidebar {
+  min-height: 0;
+  gap: 0;
+  background: var(--raised);
+}
+.market-page .detail-sidebar > .research-panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.market-page .detail-sidebar .research-panel-header {
+  flex-shrink: 0;
+  background: var(--raised);
+  padding: 10px 13px;
+}
+.market-page .detail-sidebar .research-panel-header h2 {
+  font-size: 14px;
+}
+.market-page .detail-sidebar .research-panel-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+}
+.market-page .research-welcome {
+  background: transparent;
+  padding: 20px 18px;
+}
+.market-page .research-welcome h3 {
+  font:
+    600 20px/1.5 "Avenir Next",
+    "PingFang SC",
+    sans-serif;
+}
+.market-page .detail-sidebar .assistant-composer {
+  margin-top: auto;
+}
+.market-page .market-multi-workspace {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 12px;
+  gap: 0;
+}
+.market-page .market-multi-workspace.with-research {
+  grid-template-columns: minmax(0, 1fr) 7px var(--research-width);
+}
+.market-page .market-multi-workspace > .panel-resize-handle {
+  align-self: stretch;
+}
+@media (max-width: 1180px) {
+  .market-page {
+    padding-inline: 10px;
+  }
+  .market-page .market-card {
+    padding: 9px 10px;
+  }
+  .market-page .market-card .quote-number {
+    font-size: 16px;
+  }
+  .market-page .market-card-top small {
+    font-size: 11px;
+  }
+  .market-page-toolbar .button {
+    padding-inline: 7px;
+  }
+}

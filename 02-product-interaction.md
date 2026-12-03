@@ -47,9 +47,9 @@ sequenceDiagram
 
 ## 3. 发送时，页面需要固定哪些信息
 
-读 [AgentTasksContext.tsx](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/model/AgentTasksContext.tsx) 中的 `preparedSnapshot`。它在发送时取得问题、模型版本、所选 Skill、行情范围和所引用内容，而不是让后台执行时再去读随时变化的当前页面。
+读 [AgentTasksContext.tsx](tide/frontend/src/features/assistant/model/AgentTasksContext.tsx) 中的 `preparedSnapshot`。它在发送时取得问题、模型版本、所选 Skill、行情范围和所引用内容，而不是让后台执行时再去读随时变化的当前页面。
 
-再看 [localAgent.ts](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.ts) 的 `taskRequest`，真正发给服务端的主要字段是：
+再看 [localAgent.ts](tide/frontend/src/features/assistant/api/localAgent.ts) 的 `taskRequest`，真正发给服务端的主要字段是：
 
 | 字段 | 来源与含义 |
 | --- | --- |
@@ -66,11 +66,11 @@ sequenceDiagram
 
 ## 4. 为什么绕业务入口，而不让浏览器直连两个服务
 
-浏览器调用 `/api/v1/agent/tasks`，业务服务的 [api/agent.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/business-service/src/tide_business/api/agent.py) 再转发到 Agent 的 `/api/v1/tasks`。
+浏览器调用 `/api/v1/agent/tasks`，业务服务的 [api/agent.py](tide/business-service/src/tide_business/api/agent.py) 再转发到 Agent 的 `/api/v1/tasks`。
 
 这个薄网关统一浏览器同源访问，并管理应用自己启动的 Agent 进程凭证。它只允许已列出的路由，不是把任意用户 URL 转发出去的代理。SSE 也透传，不等回答完整生成后再一次性返回。
 
-反方向，Agent 使用 [BusinessClient](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/business.py) 请求业务接口。业务侧用方法和路径白名单限制内部访问。两个方向的路由表用途不同：一个服务浏览器操作 Agent，一个限定 Agent 能读取哪些业务能力。
+反方向，Agent 使用 [BusinessClient](tide/agent-service/src/tide_agent/business.py) 请求业务接口。业务侧用方法和路径白名单限制内部访问。两个方向的路由表用途不同：一个服务浏览器操作 Agent，一个限定 Agent 能读取哪些业务能力。
 
 ## 5. 工具结果、回答和产品产物是三种输出
 
@@ -80,7 +80,7 @@ sequenceDiagram
 
 不能从“已经创建”几个字判断看板是否存在。`publish_content` 保存成功后发送独立的 `content` 事件，前端才据此更新内容工作区。
 
-前端的路径是：`parseAgentEvent` 解析事件，`reduceTaskEvent` 更新任务，`AgentTasksContext` 合并内容并打开标签，最后由 [ContentPane](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/components/ContentPane.tsx) 渲染对应类型。普通回答继续由 Markdown 渲染器显示。
+前端的路径是：`parseAgentEvent` 解析事件，`reduceTaskEvent` 更新任务，`AgentTasksContext` 合并内容并打开标签，最后由 [ContentPane](tide/frontend/src/features/assistant/components/ContentPane.tsx) 渲染对应类型。普通回答继续由 Markdown 渲染器显示。
 
 ## 6. 三个故障定位练习
 
@@ -90,7 +90,7 @@ sequenceDiagram
 | 后台查到合约，但页面提示未知工具 | 前端工具目录是否识别该名字，事件适配是否接受 |
 | 看板存在但没有行情 | 合约 ID、订阅状态和业务数据源；不是先检查模型输出速度 |
 
-拿现有 [test_contents.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_contents.py) 的 `test_agent_creates_board_and_revises_referenced_version` 对照第一种情况。它观察工具创建及修订内容，不只检查最终文本。
+拿现有 [test_contents.py](tide/agent-service/tests/test_contents.py) 的 `test_agent_creates_board_and_revises_referenced_version` 对照第一种情况。它观察工具创建及修订内容，不只检查最终文本。
 
 学完后，在上面的时序图中标出两处“数据已经持久化”和两处“只是网络传递”。这些位置决定了刷新后能恢复什么，以及哪个响应不能被当作成功证明。
 

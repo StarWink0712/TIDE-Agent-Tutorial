@@ -13,9 +13,9 @@
 
 ## 2. 为什么先保存任务再开始调用模型
 
-[TaskService.start](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tasks.py) 先检查任务 ID、同对话活动任务、模型和 Skill 版本，然后保存任务与对话状态，再启动异步执行。
+[TaskService.start](tide/agent-service/src/tide_agent/tasks.py) 先检查任务 ID、同对话活动任务、模型和 Skill 版本，然后保存任务与对话状态，再启动异步执行。
 
-这样客户端没收到 POST 响应时，可以用原任务 ID 查询，而不是立刻再创建一次模型调用。[localAgent.start](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.ts) 对部分网络或服务端不明确失败就采用这一方式。
+这样客户端没收到 POST 响应时，可以用原任务 ID 查询，而不是立刻再创建一次模型调用。[localAgent.start](tide/frontend/src/features/assistant/api/localAgent.ts) 对部分网络或服务端不明确失败就采用这一方式。
 
 相同 ID 加相同请求可以复用已有任务；相同 ID 加不同内容会冲突。这解决提交去重，不意味着任意外部工具在所有崩溃场景都能做到“恰好执行一次”。有副作用的工具仍需要自己的操作标识或查询确认方式。
 
@@ -59,7 +59,7 @@ graph.astream(messages / updates)
 
 ## 6. 排队、停止与调整方向
 
-排队消息保存在服务端对话状态，入队时固定输入；出队时复查配置。`TaskQueue.advance` 用 [dispatch_task](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/storage.py) 在同一事务中移出队首并插入任务，避免消息丢失或重复调度。
+排队消息保存在服务端对话状态，入队时固定输入；出队时复查配置。`TaskQueue.advance` 用 [dispatch_task](tide/agent-service/src/tide_agent/storage.py) 在同一事务中移出队首并插入任务，避免消息丢失或重复调度。
 
 停止后要等后台取消与终态保存，不是仅关闭前端流。失败和停止会暂停后续队列，防止错误原因尚未解决就继续消耗请求。
 
@@ -75,16 +75,16 @@ graph.astream(messages / updates)
 
 ## 实验：观察去重与恢复
 
-在 Agent 服务目录只运行一个相关用例：
+从本教程仓库根目录进入 Agent 服务，只运行一个相关用例：
 
 ```bash
-cd agent-service
+cd tide/agent-service
 uv run --no-sync python -m pytest tests/test_tasks.py::test_stream_replay_idempotency_and_continued_conversation -q
-cd ..
+cd ../..
 ```
 
-对照 [test_tasks.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_tasks.py)：重复提交没有增加模型调用；回放事件没有重新研究；新问题包含已保存上下文；重新打开运行环境仍能找到历史任务。
+对照 [test_tasks.py](tide/agent-service/tests/test_tasks.py)：重复提交没有增加模型调用；回放事件没有重新研究；新问题包含已保存上下文；重新打开运行环境仍能找到历史任务。
 
-再读 [test_task_queue.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_task_queue.py) 的事务回滚用例，画出“数据库写入失败”时任务和队列各应停在哪个状态。这就是队列设计的验收条件。
+再读 [test_task_queue.py](tide/agent-service/tests/test_task_queue.py) 的事务回滚用例，画出“数据库写入失败”时任务和队列各应停在哪个状态。这就是队列设计的验收条件。
 
 [下一章：内容工作区与脚本](07-artifacts-execution.md) · [上一章](05-skills-mcp.md) · [目录](README.md)

@@ -1,0 +1,25 @@
+/* Shared primitives precede module styles and their existing overrides. */
+@import "../shared/styles/theme.css";
+@import "../shared/styles/base.css";
+@import "../shared/styles/panels.css";
+@import "./shell.css";
+@import "../features/market/base.css";
+@import "../features/charts/base.css";
+@import "../features/assistant/panel.css";
+@import "../features/settings/display.css";
+@import "../features/settings/styles.css";
+@import "../shared/styles/responsive.css";
+@import "../features/market/styles.css";
+@import "../features/market/watchboard.css";
+@import "../features/market/intelligence.css";
+@import "../features/charts/styles.css";
+@import "../features/assistant/styles.css";
+@import "../features/assistant/skillDetails.css";
+@import "../features/settings/mcpDetails.css";
+@import "../features/assistant/research.css";
+@import "../features/assistant/records.css";
+@import "../features/assistant/tasks.css";
+@import "../features/assistant/content.css";
+@import "../features/trading/styles.css";
+@import "../features/market/workspace.css";
+@import "../features/market/layout.css";

@@ -1,0 +1,20 @@
+.local-start-error {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px;
+}
+
+.local-start-error > section {
+  width: min(560px, 100%);
+  padding: 32px;
+}
+
+.local-start-error h1 {
+  font-size: 26px;
+}
+
+.local-start-error p {
+  margin: 16px 0;
+  line-height: 1.7;
+}

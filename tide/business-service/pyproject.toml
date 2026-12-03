@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tide-local"
+version = "0.1.0"
+description = "Local futures research workspace"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "pydantic>=2.10,<3",
+  "sqlalchemy>=2.0,<2.1",
+  "alembic>=1.14,<2",
+  "platformdirs>=4.3,<5",
+  "filelock>=3.17,<4",
+  "keyring>=25,<26",
+  "tzdata>=2025.1",
+  "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+market = ["tqsdk==3.10.6"]
+
+[project.scripts]
+tide = "tide_business.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tide_business"]
+
+[tool.hatch.build]
+artifacts = ["src/tide_business/web/**"]
+exclude = ["**/.claude/**", "**/.idea/**", "**/.codex/**", "**/.DS_Store", "**/AGENTS.md", "**/agent.md", "**/.env*", "**/*.local.*", "**/.local-data/**", "**/__pycache__/**", "**/*.pyc", "**/*.db*", "**/*.log"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/tide_business", "/pyproject.toml", "/uv.lock", "/README.md"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/tide_business"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["tqsdk.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib --strict-markers -m 'not live'"
+markers = ["live: requires explicit external credentials and network"]

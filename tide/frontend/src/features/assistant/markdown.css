@@ -1,0 +1,257 @@
+.assistant-markdown {
+  --assistant-code-font:
+    "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.assistant-markdown p {
+  margin: 0 0 12px;
+}
+.assistant-markdown-loading {
+  white-space: pre-wrap;
+}
+.assistant-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 24px 0 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.assistant-markdown h1 {
+  font-size: 21px;
+}
+.assistant-markdown h2 {
+  font-size: 18px;
+}
+.assistant-markdown h3 {
+  font-size: 16px;
+}
+.assistant-markdown :is(h4, h5, h6) {
+  font-size: 15px;
+}
+.assistant-markdown strong {
+  font-weight: 600;
+}
+.assistant-markdown :is(ul, ol) {
+  margin: 12px 0;
+  padding-inline-start: 1.65em;
+  list-style-position: outside;
+}
+.assistant-markdown ul {
+  list-style-type: disc;
+}
+.assistant-markdown ol {
+  list-style-type: decimal;
+}
+.assistant-markdown ul ul {
+  list-style-type: circle;
+}
+.assistant-markdown ul ul ul {
+  list-style-type: square;
+}
+.assistant-markdown li {
+  padding-inline-start: 0.25em;
+  margin: 6px 0;
+}
+.assistant-markdown li::marker {
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.assistant-markdown li :is(ul, ol) {
+  margin: 6px 0;
+}
+.assistant-markdown li > p {
+  margin: 6px 0;
+}
+.assistant-markdown li > :first-child {
+  margin-top: 0;
+}
+.assistant-markdown .contains-task-list {
+  list-style: none;
+}
+.assistant-markdown .task-list-item input {
+  margin-inline: -1.5em 0.5em;
+  accent-color: var(--green);
+}
+.assistant-markdown a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+.assistant-markdown a:hover {
+  text-decoration-color: currentColor;
+}
+.assistant-markdown blockquote {
+  margin: 16px 0;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 3px solid var(--line-strong);
+  color: var(--secondary);
+}
+.assistant-markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+.assistant-markdown hr {
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.assistant-markdown code {
+  font-family: var(--assistant-code-font);
+  font-size: 0.88em;
+}
+.assistant-markdown :not(pre) > code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--raised);
+  box-decoration-break: clone;
+}
+.assistant-markdown [data-streamdown="code-block"] {
+  position: relative;
+  min-width: 0;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  overflow: hidden;
+}
+.assistant-markdown [data-streamdown="code-block-header"] {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 48px 6px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 12px/1.5 var(--assistant-code-font);
+}
+.assistant-markdown [data-streamdown="code-block-actions"] {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  display: flex;
+}
+.assistant-markdown [data-streamdown="code-block-copy-button"] {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.assistant-markdown [data-streamdown="code-block-copy-button"]:hover {
+  background: var(--recessed);
+  color: var(--ink);
+}
+.assistant-markdown [data-streamdown="code-block-body"] {
+  overflow: auto;
+  padding: 14px;
+  background: var(--surface);
+}
+.assistant-markdown pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  max-height: none;
+  overflow: visible;
+  white-space: pre;
+  overflow-wrap: normal;
+  background: transparent;
+  color: var(--sdm-fg, var(--ink));
+  font: 13px/1.65 var(--assistant-code-font);
+  tab-size: 4;
+}
+.assistant-markdown pre code {
+  font: inherit;
+}
+.assistant-markdown pre code > span {
+  display: block;
+  min-height: 1lh;
+}
+.assistant-markdown pre code > span > span {
+  color: var(--sdm-c, inherit);
+  background: var(--sdm-tbg, transparent);
+}
+[data-theme="dark"] .assistant-markdown pre {
+  color: var(--shiki-dark, var(--ink));
+}
+[data-theme="dark"] .assistant-markdown pre code > span > span {
+  color: var(--shiki-dark, var(--sdm-c, inherit));
+  background: var(--shiki-dark-bg, transparent);
+}
+.assistant-markdown [data-streamdown="table-wrapper"] {
+  min-width: 0;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.assistant-markdown [data-streamdown="table-wrapper"] > div {
+  overflow: auto;
+}
+.assistant-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.assistant-markdown :is(th, td) {
+  min-width: 90px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.assistant-markdown th {
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+  background: var(--raised);
+}
+.assistant-markdown tbody tr:last-child td {
+  border-bottom: 0;
+}
+.assistant-markdown tbody tr:hover {
+  background: var(--raised);
+}
+.assistant-markdown [data-footnotes] {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.assistant-markdown .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.assistant-markdown > div > :first-child {
+  margin-top: 0;
+}
+.assistant-markdown > div > :last-child {
+  margin-bottom: 0;
+}
+.assistant-markdown .assistant-markdown-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+.agent-task-result > .assistant-markdown {
+  max-width: 780px;
+}
+.research-panel .assistant-markdown {
+  font-size: 14px;
+}

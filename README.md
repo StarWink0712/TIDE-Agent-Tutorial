@@ -27,36 +27,58 @@
 
 第一次按 01 到 08 阅读。先理解模型与工具循环，再看这一循环如何接入产品。想查某个具体问题时，可以直接看 04 的记忆、06 的排队或 07 的内容面板。
 
-本仓库独立保存教程和实验，TIDE 产品源码仍在公开仓库。源码链接固定到首次公开提交 `9938f90`；文中的“练习”“扩展设计”是让读者自己完成的内容，不代表产品已经实现。外部 MCP、任意指令文件接入和多 Agent 调度会在相关章节说明现状。
+本仓库包含教程、离线实验和完整源码。`tide/` 以公开项目的 [9938f90](https://github.com/StarWink0712/TIDE/commit/9938f90e9c0f04424b39b696d28b11fff745558c) 为基线，额外加入中文学习注释，保留原有执行逻辑、接口和模型提示词。源码链接直接指向本仓库的注释版，不需要来回切换仓库。
+
+先打开 [源码阅读导航](SOURCE_GUIDE.md)。它按一次真实请求串起文件，列出每一步的调用方、处理内容和下一站。详细注释集中在 Agent 核心、业务衔接和前端数据流，不逐行解释 CSS 或普通页面组件。文中的“练习”“扩展设计”留给自己动手实现。
+
+```text
+TIDE-Agent-Tutorial/
+├── README.md / SOURCE_GUIDE.md   阅读入口与代码路线
+├── 01-...md 到 08-...md          Agent 核心设计教程
+├── examples/                    不用 API Key 的框架实验
+└── tide/                        完整源码及原有测试
+    ├── agent-service/           Agent、工具、记忆、队列和脚本执行
+    ├── business-service/        本地 Web 入口、行情与业务研究 API
+    ├── frontend/                页面和 Agent 交互
+    └── scripts/                 源码环境准备
+```
 
 ## 准备框架实验
 
-先在同一个父目录下取得产品源码与本私有教程仓库。已有这两个目录时无需重复克隆：
+安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，克隆本私有仓库；已有本地目录时直接进入即可：
 
 ```bash
-git clone https://github.com/StarWink0712/TIDE.git
 git clone https://github.com/StarWink0712/TIDE-Agent-Tutorial.git
-cd TIDE
+cd TIDE-Agent-Tutorial
 ```
 
-对新克隆的 TIDE 切换到教程对应版本：
+以下命令在本仓库根目录执行。章节中的 `agent-service/`、`business-service/`、`frontend/` 源码路径均位于 `tide/` 下；每段运行命令会注明工作目录。
 
 ```bash
-git switch --detach 9938f90e9c0f04424b39b696d28b11fff745558c
-```
-
-目录布局为同级的 `TIDE/` 和 `TIDE-Agent-Tutorial/`。后续章节所说的源码仓库根目录均指 `TIDE/`，不是教程目录；扩展练习请在 TIDE 中新建自己的学习分支。
-
-在 TIDE 源码仓库根目录安装依赖并运行实验：
-
-```bash
-uv sync --project agent-service --locked --python 3.12
-uv run --project agent-service --no-sync python ../TIDE-Agent-Tutorial/examples/agent_loop.py
+uv sync --project tide/agent-service --locked --python 3.12
+uv run --project tide/agent-service --no-sync python examples/agent_loop.py
 ```
 
 实验使用 TIDE 自己的 `build_agent`、框架工具调用和 SQLite 检查点；模型由预设消息替代，数据和数据库位于临时目录。它不启动网页，不读取真实账号，也不调用付费模型。安装依赖需要联网，实验本身不需要 API Key。
 
 输出和逐步解释见第 01 章。实验的目的在于观察机制，不把预设回答当成模型能力评估。
+
+## 运行完整学习版
+
+需要 uv 和 Node.js 24 LTS。从本仓库根目录执行一次源码环境准备，然后启动：
+
+```bash
+uv run --no-project --python 3.12 tide/scripts/setup.py
+uv run --project tide/business-service --no-sync tide start --data-dir ./.study-data --port 8875
+```
+
+业务服务使用 8875，Agent 使用 8876，浏览器由启动命令打开。学习数据写到本仓库的 `.study-data/`，与平时使用的 TIDE 数据分开；该目录已被 Git 忽略。账号和模型在学习版设置页自行配置。
+
+运行环境准备使用 `--no-dev`。之后要做章节中的测试，重新执行上面的 `uv sync --project tide/agent-service --locked --python 3.12`，补齐测试依赖即可。停止服务用 Ctrl+C；再次打开已启动服务：
+
+```bash
+uv run --project tide/business-service --no-sync tide open --data-dir ./.study-data
+```
 
 ## 参考课程与文档
 
@@ -69,4 +91,4 @@ uv run --project agent-service --no-sync python ../TIDE-Agent-Tutorial/examples/
 
 本教程借鉴这些资料的概念拆分，代码以 TIDE 锁定的框架版本为准。引用资料支持的能力，不一定都在 TIDE 当前运行配置中开启。
 
-[开始第 01 章](01-agent-runtime.md) · [返回项目首页](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/README.md)
+[开始第 01 章](01-agent-runtime.md) · [返回项目首页](tide/README.md)

@@ -14,7 +14,7 @@
 
 ## 2. 为什么先选择结构化看板
 
-[content_schemas.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/content_schemas.py) 用 `kind` 区分 `watchboard`、`document`、`code`。看板定义合约、报价列和周期，前端用已实现组件渲染。
+[content_schemas.py](tide/agent-service/src/tide_agent/content_schemas.py) 用 `kind` 区分 `watchboard`、`document`、`code`。看板定义合约、报价列和周期，前端用已实现组件渲染。
 
 这比让模型直接输出任意可执行网页更容易保持布局、数据接口和权限一致。代价是只能表达当前 schema 与组件支持的布局；新增图表种类时，需要扩展契约和渲染器。
 
@@ -24,12 +24,12 @@
 
 按下面顺序打开代码：
 
-1. [research_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/research_tools.py)：`publish_content` 校验新建/修订参数，并检查看板合约。
-2. [TaskService.publish_content](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tasks.py)：保存后发出 `content` 事件。
-3. [AgentStore.save_content](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/storage.py)：检查所属对话、操作标识和 revision，保存不可变版本。
-4. [localAgent.ts](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.ts)：把后端事件解析成前端内容契约。
-5. [AgentTasksContext.tsx](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/model/AgentTasksContext.tsx)：合并内容，更新当前对话标签与引用。
-6. [ContentPane.tsx](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/components/ContentPane.tsx)：选择对应渲染器；看板组件通过应用装配复用业务数据源。
+1. [research_tools.py](tide/agent-service/src/tide_agent/research_tools.py)：`publish_content` 校验新建/修订参数，并检查看板合约。
+2. [TaskService.publish_content](tide/agent-service/src/tide_agent/tasks.py)：保存后发出 `content` 事件。
+3. [AgentStore.save_content](tide/agent-service/src/tide_agent/storage.py)：检查所属对话、操作标识和 revision，保存不可变版本。
+4. [localAgent.ts](tide/frontend/src/features/assistant/api/localAgent.ts)：把后端事件解析成前端内容契约。
+5. [AgentTasksContext.tsx](tide/frontend/src/features/assistant/model/AgentTasksContext.tsx)：合并内容，更新当前对话标签与引用。
+6. [ContentPane.tsx](tide/frontend/src/features/assistant/components/ContentPane.tsx)：选择对应渲染器；看板组件通过应用装配复用业务数据源。
 
 这里没有“模型直接调用 React 组件”。模型调用的是服务端工具，前端消费结构化结果，再按自己的代码更新界面。
 
@@ -63,7 +63,7 @@ publish_content
 
 `INPUT_DIR`、`OUTPUT_DIR` 是执行器注入的路径对象。脚本读取输入副本，结果写入输出目录；研究工具保存脚本、日志和结果，便于之后核查“这张图怎样算出来”。
 
-阅读 [script_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/script_tools.py)、[python_runner.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tools/python_runner.py) 和 [research_runner.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tools/research_runner.py)。看超时、取消与进程树清理，不要只看 `exec` 那一行。
+阅读 [script_tools.py](tide/agent-service/src/tide_agent/script_tools.py)、[python_runner.py](tide/agent-service/src/tide_agent/tools/python_runner.py) 和 [research_runner.py](tide/agent-service/src/tide_agent/tools/research_runner.py)。看超时、取消与进程树清理，不要只看 `exec` 那一行。
 
 ## 6. 执行边界必须对应真实机制
 
@@ -75,6 +75,6 @@ Python 默认停用，用户启用后才执行。输出应以退出码和保存�
 
 针对“已为你生成报告和收益曲线”，列出至少需要检查的三个事实：脚本是否成功结束，图表文件是否保存，报告内容是否真正发布。再决定每个事实由哪个事件或存储结果证明。
 
-用 [test_contents.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_contents.py) 的内容修订测试，以及 [test_script_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_script_tools.py) 的失败/取消用例对照。不能只断言最终文本里出现“成功”二字。
+用 [test_contents.py](tide/agent-service/tests/test_contents.py) 的内容修订测试，以及 [test_script_tools.py](tide/agent-service/tests/test_script_tools.py) 的失败/取消用例对照。不能只断言最终文本里出现“成功”二字。
 
 [下一章：扩展与评估](08-extension-evaluation.md) · [上一章](06-tasks-events.md) · [目录](README.md)

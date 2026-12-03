@@ -17,6 +17,8 @@ from tide_agent.runtime.paths import AgentPaths
 
 
 class ScriptedModel(FakeMessagesListChatModel):
+    # 用固定的两条模型消息排除“模型这次没有选工具”的随机性。
+    # 替换的只有模型输出，工具执行、暂停恢复和 SQLite 检查点仍走真实框架。
     model_name: str = "tide:tutorial"
 
     def bind_tools(self, tools, **kwargs):
@@ -35,6 +37,8 @@ async def run_example(decision: str = "approve") -> dict[str, object]:
         return json.dumps({"symbol": "DEMO.copper", "source": "tutorial-fixture"})
 
     model = ScriptedModel(
+        # 第一条 AIMessage 请求调用 lookup_contract；框架收到后不会立刻当成最终答案。
+        # 批准后真正调用函数，把返回值包装成 ToolMessage，再取第二条 AIMessage。
         responses=[
             AIMessage(
                 content="",
@@ -53,6 +57,7 @@ async def run_example(decision: str = "approve") -> dict[str, object]:
     binding = ModelBinding(chat=model, profile_key="tide:tutorial")
     config = {"configurable": {"thread_id": "tutorial-1"}, "recursion_limit": 20}
     with tempfile.TemporaryDirectory(prefix="tide-agent-tutorial-") as directory:
+        # 每次实验有独立数据目录，结束后自动清理，不读取正在使用的 TIDE 聊天记录。
         paths = AgentPaths.resolve(Path(directory))
         paths.ensure()
         async with AsyncSqliteSaver.from_conn_string(str(paths.database)) as saver:
@@ -63,6 +68,8 @@ async def run_example(decision: str = "approve") -> dict[str, object]:
                     {"messages": [HumanMessage(content="Look up copper.")]}, config
                 )
                 calls_before_decision = len(calls)
+                # 本实验直接操作框架，所以显式提交批准/拒绝。
+                # 产品里 TaskQueue 会替常用工具完成这个动作，两者是同一个恢复机制。
                 completed = await graph.ainvoke(
                     Command(resume={"decisions": [{"type": decision}]}), config
                 )

@@ -1,0 +1,40 @@
+import Icon from "../../../shared/ui/Icon.jsx";
+export default function ComparisonDock({
+  comparisonIds,
+  compared,
+  toggleComparison,
+  clear,
+  open,
+}) {
+  return (
+    <div className="comparison-dock" aria-label="已选对比合约">
+      <div>
+        <span className="eyebrow">COMPARE</span>
+        <strong>{comparisonIds.length} / 4 个合约</strong>
+      </div>
+      <div className="comparison-chips">
+        {compared.map((contract) => (
+          <span key={contract.id}>
+            {contract.name} {contract.code}
+            <button
+              aria-label={`移除对比 ${contract.code}`}
+              onClick={() => toggleComparison(contract.id)}
+            >
+              <Icon name="close" size={12} />
+            </button>
+          </span>
+        ))}
+      </div>
+      <button className="text-button" onClick={clear}>
+        清空
+      </button>
+      <button
+        className="button primary"
+        disabled={comparisonIds.length < 2}
+        onClick={open}
+      >
+        对比分析
+      </button>
+    </div>
+  );
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sections": {
+    "market": {
+      "favorites": ["SHFE.cu2701", "DCE.m2701"],
+      "groups": [{"id": "metals", "name": "金属", "symbols": ["SHFE.cu2701"]}],
+      "columns": [
+        {"key": "price", "visible": true},
+        {"key": "change", "visible": true},
+        {"key": "changeAmount", "visible": true},
+        {"key": "previousSettlement", "visible": true},
+        {"key": "open", "visible": true},
+        {"key": "high", "visible": true},
+        {"key": "low", "visible": true},
+        {"key": "volumeValue", "visible": true},
+        {"key": "positionValue", "visible": true},
+        {"key": "positionChange", "visible": true}
+      ],
+      "comparisons": [],
+      "spreads": [],
+      "filterPresets": [{
+        "id": "up-favorites", "name": "上涨自选",
+        "filters": {
+          "exchange": "全部交易所", "group": "全部", "kind": "main", "query": "",
+          "onlyFavorites": true, "sortKey": "change", "direction": "desc",
+          "smart": {"priceDirection": "up", "positionDirection": "any", "minChange": null, "minVolume": 10000}
+        }
+      }]
+    },
+    "chart": {
+      "period": "日K",
+      "settings": {
+        "enabled": {"ma": true, "boll": false, "volume": true, "openInterest": false, "macd": true, "rsi": false},
+        "params": {"maFast": 5, "maMedium": 10, "maSlow": 20, "bollPeriod": 20, "bollMultiplier": 2, "macdFast": 12, "macdSlow": 26, "macdSignal": 9, "rsiPeriod": 14}
+      },
+      "annotations": [{"id": "note", "symbol": "SHFE.cu2701", "period": "日K", "type": "text", "anchors": [{"time": 1796054400000, "price": 81000}], "text": "关注位置"}],
+      "layout": {"count": 1, "panes": [], "activeId": "pane-1", "linkSymbol": false, "linkTime": false}
+    },
+    "display": {
+      "showAgent": true, "compact": false, "theme": "light",
+      "layout": {
+        "watchlistWidth": 206, "researchWidth": 306,
+        "conversationWidth": 236, "contentWidth": 56,
+        "watchlistOpen": true, "orderBookOpen": true,
+        "conversationOpen": true, "rankingsOpen": false
+      }
+    },
+    "alerts": {"rules": []}
+  }
+}

@@ -1,0 +1,22 @@
+@media (min-width: 1600px) {
+  main {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+@media (max-width: 1270px) {
+  main {
+    padding: 22px 22px 0;
+  }
+  .search-field kbd {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -21,7 +21,7 @@
 
 ## 2. 增加工具定义
 
-在 [research_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/research_tools.py) 的 `research_tools` 函数内部，与 `search_contracts` 同层加入：
+在 [research_tools.py](tide/agent-service/src/tide_agent/research_tools.py) 的 `research_tools` 函数内部，与 `search_contracts` 同层加入：
 
 ```python
 @tool
@@ -38,15 +38,15 @@ async def get_contract_detail(
 
 ## 3. 检查执行策略与后端权限
 
-在 [task_queue.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/task_queue.py) 的 `AUTO_TOOLS` 中加入名称 `get_contract_detail`，让它沿用内置只读研究工具的自动批准策略。
+在 [task_queue.py](tide/agent-service/src/tide_agent/task_queue.py) 的 `AUTO_TOOLS` 中加入名称 `get_contract_detail`，让它沿用内置只读研究工具的自动批准策略。
 
-再检查业务服务 [AgentWorker.permits_read](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/business-service/src/tide_business/runtime/agent_worker.py)。`GET /api/v1/instruments/detail` 已在允许列表中，所以本次无需扩展权限。
+再检查业务服务 [AgentWorker.permits_read](tide/business-service/src/tide_business/runtime/agent_worker.py)。`GET /api/v1/instruments/detail` 已在允许列表中，所以本次无需扩展权限。
 
 这一步练的是核对契约，不是每增加一个函数就扩大接口白名单。如果需要新路径，应当只添加对应方法和路径，而不是放开整个 `/api`。
 
 ## 4. 接到前端工具身份目录
 
-在 [localAgent.ts](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.ts) 的 `researchTools` 列表中加入：
+在 [localAgent.ts](tide/frontend/src/features/assistant/api/localAgent.ts) 的 `researchTools` 列表中加入：
 
 ```typescript
 ["get_contract_detail", "读取指定合约详情"],
@@ -95,23 +95,23 @@ async def test_contract_detail_uses_existing_business_api(tmp_path, monkeypatch)
         assert calls == [("instruments/detail", {"symbol": "DEMO.copper"})]
 ```
 
-在 Agent 服务目录运行：
+从本教程仓库根目录进入 Agent 服务运行：
 
 ```bash
-cd agent-service
+cd tide/agent-service
 uv run --no-sync python -m pytest tests/test_contract_detail_tool.py -q
-cd ..
+cd ../..
 ```
 
 如果尚未按第 2 步注册工具，查找 `get_contract_detail` 会失败。这是接入缺失，不应改测试去调用一个与生产注册无关的临时函数。
 
-这份测试证明参数和业务路径接对了。继续参照 [test_analysis_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_analysis_tools.py) 添加业务失败用例，检查失败没有被转换成“成功但无数据”。
+这份测试证明参数和业务路径接对了。继续参照 [test_analysis_tools.py](tide/agent-service/tests/test_analysis_tools.py) 添加业务失败用例，检查失败没有被转换成“成功但无数据”。
 
 ## 6. 检查事件与产品流程
 
-在 [localAgent.test.ts](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/api/localAgent.test.ts) 中补一个该工具的 `approval` 事件解析用例。事件名称必须能解析为 `tide-research` 下的工具身份，不能得到 `FORBIDDEN`。
+在 [localAgent.test.ts](tide/frontend/src/features/assistant/api/localAgent.test.ts) 中补一个该工具的 `approval` 事件解析用例。事件名称必须能解析为 `tide-research` 下的工具身份，不能得到 `FORBIDDEN`。
 
-然后用预设模型返回此工具调用，对照 [test_task_queue.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_task_queue.py) 的后台工具用例，检查自动批准、实际调用、结果事件和完成状态。
+然后用预设模型返回此工具调用，对照 [test_task_queue.py](tide/agent-service/tests/test_task_queue.py) 的后台工具用例，检查自动批准、实际调用、结果事件和完成状态。
 
 这些检查覆盖的是三段不同的连接：模型工具注册到业务调用、服务策略到框架继续执行、后端事件到前端识别。仅靠直接调用 Python 函数无法覆盖另外两段。
 
@@ -146,4 +146,4 @@ TIDE 当前没有启用这一运行模式。本教程的工具、任务与内容
 
 能沿着真实代码说明这些因果关系，才是掌握 Agent 与产品交互的设计，而不是只记住框架调用方式。
 
-[上一章：内容工作区与脚本](07-artifacts-execution.md) · [目录](README.md) · [返回项目首页](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/README.md)
+[上一章：内容工作区与脚本](07-artifacts-execution.md) · [目录](README.md) · [返回项目首页](tide/README.md)

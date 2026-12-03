@@ -16,7 +16,7 @@
 | 长期偏好 | `agent-memories/AGENTS.md` | 每轮重新读取 | 跨对话复用用户要求记住的信息 |
 | API Key 与内部地址 | 应用运行配置 | 由程序管理 | 用于执行，不作为普通提示词内容 |
 
-源码入口是 [preparedSnapshot](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/frontend/src/features/assistant/model/AgentTasksContext.tsx)、[TaskService.prepare/run](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tasks.py) 和 [RefreshingMemory](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/engine/memory.py)。
+源码入口是 [preparedSnapshot](tide/frontend/src/features/assistant/model/AgentTasksContext.tsx)、[TaskService.prepare/run](tide/agent-service/src/tide_agent/tasks.py) 和 [RefreshingMemory](tide/agent-service/src/tide_agent/engine/memory.py)。
 
 ## 2. 为什么要固定行情与内容版本
 
@@ -45,7 +45,7 @@ TIDE 在前端提交时复制上下文；服务端校验模型和 Skill 版本�
 
 消息多到接近模型输入容量时，框架会压缩历史，并把相关历史移到可读取的虚拟文件。TIDE 复用这一机制，没有自己实现一个摘要算法。
 
-在 [test_engine.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/tests/test_engine.py) 中看 `test_framework_compresses_context_and_checkpoints_offloaded_history`：它使用较小上下文容量和较长消息，检查总结、转存文件及最后送给模型的消息数。
+在 [test_engine.py](tide/agent-service/tests/test_engine.py) 中看 `test_framework_compresses_context_and_checkpoints_offloaded_history`：它使用较小上下文容量和较长消息，检查总结、转存文件及最后送给模型的消息数。
 
 压缩会损失细节，因此原始研究结果、内容版本和文件应另有可读取来源。下一轮需要某个具体数值时，读取明确记录比让模型从摘要中猜测更可靠。
 
@@ -55,7 +55,7 @@ TIDE 在前端提交时复制上下文；服务端校验模型和 Skill 版本�
 
 当前采用用户可查看和编辑的 `AGENTS.md`。系统提示要求只在用户提出记忆要求时保存长期偏好；这是对模型的规则，不是已实现一个能完美判断用户意图的权限分类器。
 
-文件通过 `/memories/` 虚拟路径挂载。模型写入经过框架决策点，当前产品对记忆写入有自动批准策略。用户手动编辑时，[memory API](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/api/memory.py) 要求 revision 匹配且没有活动任务，避免界面编辑与正在运行的写入冲突。
+文件通过 `/memories/` 虚拟路径挂载。模型写入经过框架决策点，当前产品对记忆写入有自动批准策略。用户手动编辑时，[memory API](tide/agent-service/src/tide_agent/api/memory.py) 要求 revision 匹配且没有活动任务，避免界面编辑与正在运行的写入冲突。
 
 `RefreshingMemory` 每轮重新加载文件；所以用户修改后的偏好能影响后续轮次，不必依靠重启应用。
 

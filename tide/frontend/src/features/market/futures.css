@@ -1,0 +1,289 @@
+.futures-data-panel {
+  padding: 22px;
+  min-width: 0;
+}
+.futures-research {
+  padding: 0;
+  min-width: 0;
+}
+.futures-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.futures-section-heading h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.futures-section-heading p,
+.futures-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.futures-section-heading .button {
+  flex-shrink: 0;
+}
+.futures-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.futures-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.futures-controls select,
+.futures-controls input {
+  min-height: 38px;
+  max-width: 270px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.futures-controls .button {
+  min-height: 38px;
+}
+.futures-controls .text-button {
+  min-height: 38px;
+}
+.futures-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.futures-table-scroll {
+  max-height: 380px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.futures-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.futures-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--raised);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.futures-table td,
+.futures-table th {
+  text-align: right;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.futures-table td:first-child,
+.futures-table th:first-child {
+  text-align: left;
+}
+.futures-table td {
+  font-variant-numeric: tabular-nums;
+}
+.futures-table tbody tr:last-child td {
+  border: 0;
+}
+.futures-table tbody tr:hover {
+  background: var(--raised);
+}
+.futures-note,
+.futures-empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 16px 0;
+}
+.futures-empty {
+  padding: 24px 0;
+}
+.futures-error {
+  color: var(--danger);
+  padding: 12px;
+  background: var(--danger-soft);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.futures-segments {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.futures-segments button {
+  padding: 11px 14px;
+  background: var(--surface);
+  color: var(--muted);
+  border: none;
+  font-size: 13px;
+}
+.futures-segments button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--accent-soft);
+}
+.futures-line-chart {
+  background: linear-gradient(180deg, var(--raised), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 10px 6px;
+  margin: 16px 0 22px;
+}
+.futures-line-chart svg {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+}
+.futures-line-chart text {
+  font: 12px var(--mono);
+  fill: var(--secondary);
+}
+.futures-calendar-dialog {
+  width: 820px;
+}
+.futures-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.futures-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.futures-weekday {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px;
+}
+.futures-calendar button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.futures-calendar button strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+.futures-calendar button small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.futures-calendar button.closed {
+  background: var(--raised);
+  color: var(--muted);
+}
+.futures-calendar button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.futures-calendar-day {
+  margin-top: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.futures-calendar-day h3 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+.futures-calendar-day p {
+  margin: 12px 0;
+  line-height: 1.8;
+  font-size: 13px;
+}
+.futures-calendar-day strong {
+  display: block;
+  font-weight: 500;
+  min-width: 42px;
+}
+.futures-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  border-left: 3px solid var(--line-strong);
+  background: linear-gradient(100deg, var(--raised), var(--surface));
+  padding: 13px 16px;
+  margin: 18px 0 12px;
+}
+.futures-formula > span {
+  font: 11px var(--mono);
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+.futures-formula h3 {
+  font-size: 19px;
+  margin: 0;
+  font-weight: 550;
+}
+.futures-formula p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.futures-result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 12px 0;
+}
+.futures-result-bar > span {
+  color: var(--muted);
+}
+.futures-result-bar strong {
+  font-size: 17px;
+  font-weight: 550;
+}
+.futures-export {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.futures-presets {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.futures-leg-controls label {
+  flex: 1 0 auto;
+}
+.contract-information .detail-tabs > div {
+  flex-wrap: wrap;
+}
+.session-caption {
+  flex-wrap: wrap;
+  gap: 12px;
+}

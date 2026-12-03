@@ -1,0 +1,63 @@
+.data-state {
+  min-width: 0;
+}
+.data-state-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.data-state-notice strong {
+  font-weight: 600;
+}
+.data-state-notice span {
+  margin-left: 12px;
+}
+.data-state-warning {
+  background: var(--raised);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.data-state-notice details {
+  margin-top: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.data-state-notice summary {
+  cursor: pointer;
+}
+.data-state-notice details p {
+  margin: 6px 0 0;
+}
+.data-state-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.data-state-blocking > .data-state-notice {
+  min-height: 150px;
+}
+.data-state-session-footer {
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 4px 0;
+  margin: 8px 0 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.data-state-session-footer strong {
+  font-weight: 400;
+}
+.data-state-session-footer .text-button {
+  font-size: inherit;
+}

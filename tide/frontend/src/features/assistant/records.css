@@ -1,0 +1,367 @@
+.assistant-chat-header {
+  flex-wrap: wrap;
+}
+.assistant-chat-header h2 {
+  overflow-wrap: anywhere;
+}
+.assistant-conversations .assistant-new-chat {
+  margin: 12px 0 10px;
+}
+.assistant-conversation-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px;
+  background: var(--surface);
+}
+.assistant-conversation-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+}
+.assistant-conversation-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.assistant-record-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.assistant-record-tabs button {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 5px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.assistant-record-tabs button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--accent-soft);
+}
+.assistant-conversation-main {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.assistant-conversation-main > input {
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.assistant-conversation-main > .assistant-conversation {
+  min-width: 0;
+  flex: 1;
+  padding: 7px;
+}
+.assistant-conversation-main > .icon-button {
+  flex-shrink: 0;
+  width: 26px;
+}
+.assistant-conversation .assistant-conversation-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.assistant-conversation-meta > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.assistant-conversation-row {
+  flex-shrink: 0;
+}
+.assistant-conversation-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 8px;
+  margin: 3px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+}
+.assistant-conversation-menu button {
+  padding: 7px 3px;
+  font-size: var(--text-sm);
+  border-radius: 4px;
+}
+.assistant-conversation-menu button:hover {
+  background: var(--recessed);
+}
+.assistant-conversation-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  padding: 28px 0;
+  line-height: 1.8;
+}
+.assistant-export-selected {
+  margin-top: 14px;
+  justify-content: center;
+}
+.assistant-export-selected:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.assistant-record-field {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+}
+.assistant-record-field input,
+.assistant-record-field textarea,
+.assistant-record-filters input,
+.assistant-record-filters select,
+.assistant-export-options select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 10px;
+  font: inherit;
+  color: var(--ink);
+}
+.assistant-record-field textarea {
+  resize: vertical;
+}
+.assistant-record-error {
+  margin: 12px 18px;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+.assistant-records {
+  overflow: hidden;
+}
+.assistant-records-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 28px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(115deg, var(--recessed), var(--surface) 70%);
+}
+.assistant-records-heading h2 {
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: 27px;
+  margin: 7px 0;
+}
+.assistant-records-heading p,
+.assistant-records-heading > span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.assistant-record-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 28px;
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+.assistant-record-filters label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.assistant-record-filters label:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+.assistant-record-filters .text-button {
+  min-height: 42px;
+}
+.assistant-records-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  min-height: 530px;
+}
+.assistant-record-list {
+  padding: 16px;
+  border-right: 1px solid var(--line);
+  max-height: 820px;
+  overflow: auto;
+  background: var(--raised);
+}
+.assistant-record-list button {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.assistant-record-list button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.assistant-record-list strong {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.assistant-record-list span,
+.assistant-record-list time {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-top: 9px;
+}
+.assistant-record-list p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.7;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--secondary);
+}
+.assistant-record-detail {
+  padding: 26px 32px;
+  min-width: 0;
+  line-height: 1.8;
+}
+.assistant-record-detail > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.assistant-record-detail h2 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+.assistant-record-detail header p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.assistant-record-actions,
+.assistant-record-source {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.assistant-record-actions .button {
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+}
+.assistant-record-source {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.assistant-record-notes {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid var(--warning);
+  border-radius: 7px;
+  background: var(--raised);
+}
+.assistant-record-notes h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+.assistant-record-notes p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+  color: var(--warning);
+}
+.assistant-records-empty {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 35px;
+  color: var(--muted);
+  background: radial-gradient(ellipse at 50% 25%, var(--raised), transparent 65%);
+}
+.assistant-records-empty h3 {
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 500;
+}
+.assistant-export-dialog {
+  width: 730px;
+}
+.assistant-export-scope {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  max-height: 220px;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+.assistant-export-scope li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.assistant-export-scope strong,
+.assistant-export-scope span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.assistant-export-scope span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  margin-top: 5px;
+}
+.assistant-export-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 15px 0;
+  font-size: var(--text-sm);
+}
+.assistant-export-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.assistant-export-options select {
+  width: auto;
+}
+.assistant-export-preview summary {
+  cursor: pointer;
+  color: var(--green);
+  padding: 12px 0;
+}
+.assistant-export-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-height: 230px;
+  overflow: auto;
+  font: var(--text-sm)/1.7 var(--mono);
+}
+@media (max-width: 1270px) {
+  .assistant-records-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .assistant-record-detail {
+    padding: 22px;
+  }
+}

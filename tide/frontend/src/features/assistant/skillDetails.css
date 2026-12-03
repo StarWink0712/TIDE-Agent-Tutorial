@@ -1,0 +1,140 @@
+.modal.skill-details-drawer {
+  width: 620px;
+  max-width: calc(100vw - 80px);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+  padding: 28px;
+}
+.skill-detail-meta,
+.skill-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.modal.skill-details-drawer > .modal-header {
+  position: sticky;
+  top: -28px;
+  z-index: 1;
+  padding: 20px 0 16px;
+  margin-top: -20px;
+  background: var(--surface);
+}
+.skill-details-drawer input[type="checkbox"],
+.assistant-mcp-tools input[type="checkbox"] {
+  accent-color: var(--green);
+}
+.skill-detail-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 18px 0;
+}
+.skill-detail-meta code {
+  color: var(--green);
+}
+.skill-detail-section {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.skill-detail-section h3,
+.skill-conflict h3 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+.skill-detail-section p,
+.skill-conflict p {
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.skill-detail-section dl {
+  margin: 0;
+}
+.skill-detail-section dl > div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.skill-detail-section dt {
+  color: var(--muted);
+}
+.skill-detail-section dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.skill-detail-section pre {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 340px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.skill-detail-section summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.skill-detail-files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.skill-detail-files li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.skill-detail-files code {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.skill-detail-files span {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.skill-conflict {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.skill-version-snapshot {
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.skill-version-snapshot summary {
+  cursor: pointer;
+}
+.assistant-mcp-tools {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+.assistant-mcp-tools label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.assistant-mcp-tools strong,
+.assistant-mcp-tools small {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.assistant-mcp-tools small {
+  color: var(--muted);
+}

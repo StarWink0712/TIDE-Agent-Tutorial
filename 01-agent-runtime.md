@@ -38,7 +38,7 @@
 
 ## 3. TIDE 复用了什么，自己写了什么
 
-打开 [factory.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/engine/factory.py) 的 `build_agent`。传给 `create_deep_agent` 的主要内容是：
+打开 [factory.py](tide/agent-service/src/tide_agent/engine/factory.py) 的 `build_agent`。传给 `create_deep_agent` 的主要内容是：
 
 | 输入 | 作用 |
 | --- | --- |
@@ -56,7 +56,7 @@
 
 ## 4. 模型接入不只是填写名称
 
-读 [models.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/engine/models.py)：
+读 [models.py](tide/agent-service/src/tide_agent/engine/models.py)：
 
 - `protocol` 决定使用 OpenAI 兼容、Anthropic 或 Gemini 适配器，不等于模型厂商名称。
 - `model_id` 是发给服务商的实际模型标识。
@@ -70,10 +70,10 @@ TIDE 的 `run` 还设置 `recursion_limit=40`，限制图执行步数；这不�
 
 ## 5. 运行一次可观察的框架循环
 
-按[目录页](README.md)准备环境，在 TIDE 源码仓库根目录运行：
+按[目录页](README.md)准备环境，在本教程仓库根目录运行：
 
 ```bash
-uv run --project agent-service --no-sync python ../TIDE-Agent-Tutorial/examples/agent_loop.py
+uv run --project tide/agent-service --no-sync python examples/agent_loop.py
 ```
 
 观察输出中的这些字段：
@@ -102,7 +102,7 @@ uv run --project agent-service --no-sync python ../TIDE-Agent-Tutorial/examples/
 
 ## 6. 暂停点不等于必须弹窗
 
-实验直接调用底层 `build_agent`，因此手动给框架传入批准决策。正式产品的 [TaskQueue](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/task_queue.py) 会自动处理允许的内置工具，用户不需要逐次确认。
+实验直接调用底层 `build_agent`，因此手动给框架传入批准决策。正式产品的 [TaskQueue](tide/agent-service/src/tide_agent/task_queue.py) 会自动处理允许的内置工具，用户不需要逐次确认。
 
 保留框架的决策点，能让应用先识别调用、记录事件并执行策略。究竟由系统批准还是需要人工决定，是产品策略，而不是模型自行决定权限。
 
@@ -113,7 +113,7 @@ uv run --project agent-service --no-sync python ../TIDE-Agent-Tutorial/examples/
 也可只运行配套的两个实验测试：
 
 ```bash
-uv run --project agent-service --no-sync python -m pytest ../TIDE-Agent-Tutorial/examples/test_agent_loop.py -q
+uv run --project tide/agent-service --no-sync python -m pytest examples/test_agent_loop.py -q
 ```
 
 能解释 `human -> ai -> tool -> ai`，以及为什么第一次 AI 工具请求不能当成“已完成”，就可以继续看这一循环怎样进入产品。

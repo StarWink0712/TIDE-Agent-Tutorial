@@ -1,0 +1,494 @@
+.assistant-chat-layout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.assistant-chat-layout > * {
+  min-width: 0;
+  min-height: 0;
+}
+.assistant-conversations,
+.assistant-capabilities {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+}
+.assistant-rail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.assistant-rail-heading h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+}
+.assistant-rail-heading > span {
+  font: var(--text-sm) var(--mono);
+  color: var(--muted);
+}
+.assistant-rail-heading .text-button {
+  font-size: var(--text-sm);
+}
+.assistant-new-chat {
+  justify-content: center;
+  width: 100%;
+  margin: 20px 0 22px;
+}
+.assistant-list-caption {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  margin-bottom: 10px;
+}
+.assistant-conversation-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.assistant-conversation {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  text-align: left;
+}
+.assistant-conversation > svg {
+  margin-top: 3px;
+  color: var(--secondary);
+}
+.assistant-conversation > span {
+  min-width: 0;
+  width: 100%;
+}
+.assistant-conversation strong {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.assistant-conversation small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  margin-top: 5px;
+}
+.assistant-conversation:hover {
+  background: var(--raised);
+}
+.assistant-conversation.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.assistant-history-note {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+.assistant-history-note svg {
+  margin-top: 3px;
+}
+.assistant-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--raised) 0, transparent 55%),
+    var(--surface);
+}
+.assistant-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.assistant-chat-header > div {
+  min-width: 0;
+}
+.assistant-chat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.assistant-chat-title .icon-button {
+  flex-shrink: 0;
+  padding: 4px;
+}
+.assistant-chat-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assistant-chat-header > div > span {
+  display: block;
+  margin-top: 5px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.assistant-draft-badge {
+  font-size: var(--text-xs);
+  color: var(--secondary);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.assistant-chat-empty {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.assistant-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 76px;
+  margin-bottom: 8px;
+}
+.assistant-orbit > span {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 76px;
+  height: 76px;
+  transform: rotate(-28deg);
+}
+.assistant-orbit > span:nth-child(2) {
+  width: 96px;
+  height: 62px;
+  border-style: dashed;
+  transform: rotate(28deg);
+}
+.assistant-orbit > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  color: var(--secondary);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 8px 20px var(--shadow-color);
+}
+.assistant-chat-empty h2 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.assistant-chat-empty p {
+  font-size: var(--text-base);
+  color: var(--muted);
+  line-height: 1.9;
+}
+.assistant-task-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 22px;
+  max-width: 680px;
+  max-height: 116px;
+  overflow-y: auto;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.assistant-task-shortcuts button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--raised);
+  font-size: 14px;
+  color: var(--secondary);
+}
+.assistant-task-shortcuts button:hover {
+  border-color: var(--line-strong);
+  background: var(--recessed);
+}
+.assistant-task-shortcuts button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.assistant-chat-empty .text-button {
+  margin-top: 15px;
+  font-size: var(--text-sm);
+}
+.assistant-composer {
+  flex-shrink: 0;
+  margin: 10px 18px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 4px 18px var(--shadow-color);
+}
+.assistant-composer-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 13px 0;
+  max-height: 100px;
+  overflow-y: auto;
+}
+.assistant-add-skill,
+.assistant-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--secondary);
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: var(--raised);
+}
+.assistant-add-skill {
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+}
+.assistant-skill-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.assistant-skill-chip button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+}
+.assistant-composer textarea {
+  display: block;
+  resize: none;
+  border: 0;
+  width: 100%;
+  min-height: 64px;
+  max-height: 150px;
+  outline: none;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--ink);
+  font:
+    14px/1.65 "Avenir Next",
+    "PingFang SC",
+    sans-serif;
+}
+.assistant-composer textarea::placeholder {
+  color: var(--muted);
+}
+.assistant-composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--shadow-color);
+}
+.assistant-composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+.assistant-composer-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.assistant-composer-footer .button:disabled {
+  background: var(--recessed);
+  border-color: var(--line);
+  color: var(--secondary);
+}
+.assistant-sync-note {
+  flex-shrink: 0;
+  padding: 11px 22px 15px;
+  font-size: var(--text-xs);
+  text-align: center;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.assistant-capability-intro {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 15px 0 20px;
+}
+.assistant-capabilities-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 22px 15px;
+  color: var(--secondary);
+}
+.assistant-capabilities-empty h3 {
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: 500;
+  margin: 15px 0 8px;
+}
+.assistant-capabilities-empty p {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.8;
+}
+.assistant-capabilities-empty .text-button {
+  margin-top: 16px;
+  font-size: var(--text-sm);
+}
+.assistant-capability-list {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.assistant-capability {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 12px;
+  flex-shrink: 0;
+}
+.assistant-capability.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.assistant-capability > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+}
+.assistant-capability strong {
+  font-size: var(--text-base);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.assistant-capability-check {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.assistant-capability.selected .assistant-capability-check {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.assistant-capability p {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.assistant-tool-note {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.assistant-tool-note .eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 1px;
+}
+.assistant-tool-note h3 {
+  margin-top: 7px;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+.assistant-tool-note p {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 7px;
+}
+.assistant-chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.assistant-chat-actions .text-button {
+  font-size: 12px;
+}
+.assistant-connection-menu {
+  position: relative;
+}
+.assistant-connection-menu summary {
+  cursor: pointer;
+}
+.assistant-connection-menu > .assistant-connection {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 12;
+  width: 310px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 5px 20px var(--shadow-color);
+  background: var(--surface);
+}
+.agent-task-snapshot pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 13px;
+}
+.assistant-tool-note .text-button {
+  margin-top: 12px;
+  font-size: var(--text-sm);
+}
+@media (max-width: 1270px) {
+  .assistant-chat-layout {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .assistant-conversations,
+  .assistant-capabilities {
+    padding: 14px 12px;
+  }
+  .assistant-chat-header {
+    padding: 10px 16px;
+  }
+  .assistant-composer {
+    margin: 10px 14px 14px;
+  }
+  .assistant-chat-empty h2 {
+    font-size: 26px;
+  }
+}

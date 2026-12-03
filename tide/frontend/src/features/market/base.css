@@ -1,0 +1,507 @@
+.snapshot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 9px;
+  font-size: var(--text-sm);
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.snapshot > span {
+  color: var(--muted);
+  margin-left: 1px;
+  font-size: var(--text-xs);
+}
+.market-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.market-card {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  background: linear-gradient(115deg, var(--surface), var(--raised));
+  position: relative;
+  overflow: hidden;
+}
+.market-card.chosen {
+  border-color: var(--accent);
+  background: linear-gradient(115deg, var(--accent-soft), var(--accent-soft));
+}
+.market-card:hover {
+  border-color: var(--line-strong);
+}
+.market-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+.market-card-top > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.market-card-top small {
+  flex-shrink: 0;
+  font: var(--text-sm) var(--mono);
+  color: var(--secondary);
+}
+.market-card-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 9px;
+  gap: 6px;
+}
+.market-card .quote-number {
+  font-size: 20px;
+}
+.market-card .change {
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+}
+.quote-number {
+  font: 500 30px / 1.1 var(--mono);
+  color: var(--ink);
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.change {
+  font: 500 var(--text-sm) var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.change small {
+  font:
+    var(--text-xs) "PingFang SC",
+    sans-serif;
+  color: var(--muted);
+}
+.sparkline {
+  width: 90px;
+  height: 35px;
+  margin-bottom: 2px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+.workspace.with-agent {
+  grid-template-columns: 222px minmax(0, 1fr) 250px;
+}
+.workspace.focus-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+.watchlist {
+  display: flex;
+  flex-direction: column;
+}
+.group-tabs {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 12px 10px;
+  gap: 2px;
+}
+.group-tabs button {
+  padding: 5px 7px;
+  font-size: var(--text-base);
+  color: var(--secondary);
+  border-radius: 4px;
+}
+.group-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.group-tabs button:hover {
+  background: var(--raised);
+}
+.watchlist-columns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 17px;
+  background: var(--raised);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.watchlist-columns button {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.sorted {
+  color: var(--ink);
+}
+.watchlist-items {
+  flex: 1;
+}
+.contract-row {
+  width: 100%;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+  border-left: 2px solid transparent;
+}
+.contract-row:hover {
+  background: var(--raised);
+}
+.contract-row.active {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+.contract-name,
+.contract-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.contract-name strong {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.contract-name small {
+  color: var(--secondary);
+  font: var(--text-sm) var(--mono);
+}
+.contract-quote {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.contract-quote strong {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.contract-quote > span {
+  font-size: var(--text-base);
+}
+.watchlist-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 16px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.watchlist-footer:hover {
+  background: var(--raised);
+}
+.watchlist-footer > svg:last-child {
+  margin-left: auto;
+}
+.market-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.instrument-header {
+  padding: 19px 20px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.instrument-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.instrument-title h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.instrument-title h2 > span {
+  font: var(--text-base) var(--mono);
+  color: var(--muted);
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+.exchange-label {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  padding: 2px 5px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  border-radius: 3px;
+}
+.favorite-button {
+  height: 30px;
+  width: 30px;
+  color: var(--muted);
+}
+.is-favorite {
+  color: var(--warning);
+}
+.is-favorite svg {
+  fill: var(--warning-soft);
+}
+.instrument-price {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument-price > strong {
+  font: 500 34px / 1.15 var(--mono);
+  letter-spacing: -0.5px;
+}
+.instrument-price > span {
+  font: 500 var(--text-base) var(--mono);
+}
+.instrument-price > small {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-left: 2px;
+}
+.instrument-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0 20px 16px;
+  gap: 10px;
+}
+.instrument-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.instrument-stats span {
+  font-size: var(--text-sm);
+  color: var(--secondary);
+}
+.instrument-stats strong {
+  font: 500 var(--text-base) var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.instrument-stats small {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 3px;
+}
+.detail-tabs {
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.detail-tabs > div {
+  display: flex;
+  gap: 20px;
+}
+.detail-tabs button {
+  padding: 13px 0 11px;
+  font-size: var(--text-base);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.detail-tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.detail-hint {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 13px;
+}
+.heat-cell {
+  padding: 13px 3px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.heat-cell.positive {
+  color: var(--up);
+  background: color-mix(in srgb, var(--up) var(--strength), var(--surface));
+}
+.heat-cell.negative {
+  color: var(--down);
+  background: color-mix(in srgb, var(--down) var(--strength), var(--surface));
+}
+.heat-cell:hover {
+  border-color: currentColor;
+}
+.heat-cell > span {
+  font-size: var(--text-base);
+}
+.heat-cell > strong {
+  font: 500 var(--text-md) var(--mono);
+}
+.contract-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 15px;
+  padding: 15px 18px;
+  margin: 0;
+}
+.contract-details div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.contract-details dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.contract-details dd {
+  font-size: var(--text-sm);
+  margin: 0;
+  color: var(--secondary);
+}
+.compact .contract-row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.favorite-options {
+  max-height: 44vh;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+.favorite-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 7px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  border-radius: 4px;
+}
+.favorite-option:hover {
+  background: var(--raised);
+}
+.contract-monogram {
+  height: 33px;
+  width: 33px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font-family: "Songti SC", serif;
+  font-size: 19px;
+}
+.favorite-option > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.favorite-option strong {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+.favorite-option small {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 400;
+}
+.favorite-check {
+  margin-left: auto;
+  height: 23px;
+  width: 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+}
+.favorite-option.selected .favorite-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.market-strip {
+  animation: enter 420ms 60ms ease both;
+}
+.workspace {
+  animation: enter 480ms 100ms ease both;
+}
+@media (min-width: 1600px) {
+  .workspace.with-agent {
+    grid-template-columns: 245px minmax(0, 1fr) 280px;
+    gap: 20px;
+  }
+  .contract-row {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  .quote-number {
+    font-size: 33px;
+  }
+}
+@media (max-width: 1270px) {
+  .workspace.with-agent {
+    grid-template-columns: 190px minmax(0, 1fr) 205px;
+    gap: 12px;
+  }
+  .workspace {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .market-strip {
+    gap: 10px;
+  }
+  .quote-number {
+    font-size: 27px;
+  }
+  .sparkline {
+    width: 67px;
+  }
+  .snapshot {
+    display: none;
+  }
+  .instrument-header {
+    padding: 16px 15px 12px;
+  }
+  .instrument-stats {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .group-tabs button {
+    padding: 5px;
+  }
+}

@@ -1,0 +1,122 @@
+.agent-panel {
+  background: linear-gradient(165deg, var(--raised) 0%, var(--raised) 90%);
+  display: flex;
+  flex-direction: column;
+  border-color: var(--line);
+}
+.agent-header {
+  padding: 15px 15px 9px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.agent-header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+}
+.agent-header h2 {
+  font-size: var(--text-base);
+}
+.agent-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  padding: 0 18px;
+}
+.agent-state > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  background: var(--recessed);
+  border: 1px solid var(--line);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: var(--text-xs);
+}
+.agent-empty {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 48px;
+  background-image: radial-gradient(var(--accent) 0.6px, transparent 0.6px);
+  background-size: 12px 12px;
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+.agent-illustration {
+  width: 170px;
+  height: 150px;
+  margin-top: -8px;
+}
+.agent-empty .eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 2.3px;
+  color: var(--muted);
+  margin: 0 0 13px;
+}
+.agent-empty h3 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+  color: var(--secondary);
+  font-size: 25px;
+  line-height: 1.7;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.agent-empty p {
+  color: var(--secondary);
+  font-size: var(--text-base);
+  line-height: 2;
+  margin: 12px 0 21px;
+}
+.outline-tag {
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-size: var(--text-xs);
+  letter-spacing: 1.5px;
+}
+.agent-input {
+  margin: 14px;
+  padding: 9px 9px 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.agent-input > span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.agent-input button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--recessed);
+  color: var(--muted);
+  border-radius: 5px;
+}
+@media (max-width: 1270px) {
+  .agent-empty h3 {
+    font-size: 22px;
+  }
+  .agent-empty p {
+    font-size: var(--text-xs);
+  }
+  .agent-input {
+    margin: 11px;
+    padding-left: 8px;
+  }
+  .agent-input > span {
+    font-size: var(--text-xs);
+  }
+}

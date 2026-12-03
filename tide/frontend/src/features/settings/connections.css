@@ -1,0 +1,186 @@
+.connection-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid var(--border, var(--line));
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--secondary);
+  cursor: pointer;
+}
+.connection-trigger.has-error {
+  color: var(--danger);
+}
+.connection-modal {
+  width: min(860px, calc(100vw - 80px));
+  max-width: 860px;
+}
+.connection-summary {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.connection-summary div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.connection-summary b {
+  font-size: 26px;
+  font-weight: 500;
+}
+.connection-summary span,
+.connection-summary p {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.connection-summary p {
+  margin-left: auto;
+}
+.connection-list {
+  padding: 0 24px;
+}
+.connection-list h3 {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  display: flex;
+  gap: 8px;
+  padding: 16px 0 8px;
+  margin: 0;
+}
+.connection-list h3 span {
+  font-weight: 400;
+}
+.connection-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 175px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.connection-name {
+  min-width: 0;
+}
+.connection-name strong {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.connection-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.connection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.connection-badge .status-dot {
+  background: currentColor;
+}
+.connection-badge.connected {
+  color: var(--success);
+}
+.connection-badge.failed {
+  color: var(--danger);
+}
+.connection-badge.connecting,
+.connection-badge.reconnecting {
+  color: var(--secondary);
+}
+.connection-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+.connection-error {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--danger);
+  background: var(--raised);
+  border-radius: 5px;
+  padding: 10px;
+}
+.connection-error summary {
+  cursor: pointer;
+}
+.connection-error p {
+  margin: 8px 0 0;
+}
+.connection-empty {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 12px 0;
+  color: var(--muted);
+}
+.connection-empty a {
+  color: var(--secondary);
+}
+.connection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 18px 24px;
+}
+.connection-footer span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.connection-export {
+  margin: 0 24px 24px;
+}
+.connection-export h3 {
+  font-size: 14px;
+}
+.connection-export pre {
+  background: var(--raised);
+  border-radius: 6px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 16px;
+  font-size: 12px;
+}
+.connection-export > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.assistant-connection {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--secondary);
+}
+.assistant-connection > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.assistant-connection .data-state-notice {
+  flex-wrap: wrap;
+  padding: 10px;
+}
+.assistant-mcp-status {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+}

@@ -1,0 +1,232 @@
+.mcp-detail-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-top: 24px;
+  gap: 24px;
+}
+.mcp-config-summary {
+  margin: 20px 0;
+  padding: 12px 15px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mcp-config-summary summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mcp-details .mcp-config-summary dl {
+  margin: 12px 0 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+}
+.mcp-detail-tabs button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 14px 0;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+.mcp-detail-tabs button[aria-selected="true"] {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+.mcp-tools-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+}
+.mcp-tools-toolbar strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.mcp-tool-workspace input:not([type="checkbox"]),
+.mcp-tool-workspace select,
+.mcp-call-history input,
+.mcp-call-history select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink);
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 13px;
+  min-width: 0;
+}
+.mcp-tool-search {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.mcp-tool-browser {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 22px;
+}
+.mcp-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mcp-tool-list button {
+  border: 1px solid transparent;
+  background: none;
+  text-align: left;
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 0;
+  color: var(--ink);
+}
+.mcp-tool-list button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--line);
+}
+.mcp-tool-list strong,
+.mcp-tool-list code,
+.mcp-tool-list small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.mcp-tool-list small {
+  color: var(--muted);
+}
+.mcp-tool-detail {
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.mcp-tool-detail h4,
+.mcp-authorization h4 {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.mcp-tool-detail p,
+.mcp-authorization p,
+.mcp-call-body p,
+.mcp-export-confirm p {
+  line-height: 1.7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mcp-tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mcp-tool-tags span,
+.mcp-tool-tags code {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 7px;
+}
+.mcp-tool-policy {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0;
+  margin: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.mcp-tool-policy label,
+.mcp-authorization label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+}
+.mcp-tool-detail pre,
+.mcp-call-history pre {
+  padding: 14px;
+  background: var(--raised);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow: auto;
+}
+.mcp-tool-detail summary,
+.mcp-call-body summary,
+.mcp-export-confirm summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.mcp-detail-empty {
+  text-align: center;
+  padding: 34px 20px;
+  color: var(--muted);
+}
+.mcp-detail-empty h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.mcp-detail-empty p {
+  font-size: 14px;
+  margin: 0;
+}
+.mcp-sample-label,
+.mcp-tool-blocked {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mcp-authorization {
+  padding: 12px 0;
+}
+.mcp-authorization h4:not(:first-child) {
+  margin-top: 28px;
+}
+.mcp-call {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.mcp-call > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.mcp-call > summary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mcp-call > summary small {
+  display: block;
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 12px;
+}
+.mcp-call-body {
+  padding: 0 16px 16px;
+}
+.mcp-export-confirm {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.modal.mcp-history-dialog {
+  width: 880px;
+}
+.mcp-call-history .mcp-tools-toolbar > input {
+  flex: 1;
+  min-width: 190px;
+}
+.mcp-tool-policy input[type="checkbox"] {
+  accent-color: var(--green);
+}

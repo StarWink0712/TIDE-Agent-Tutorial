@@ -4,7 +4,7 @@
 
 ## 1. 按业务动作设计工具
 
-TIDE 的 [analysis_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/analysis_tools.py) 提供指标、合约对比、价差和期限结构工具。每个工具表达一个可说明输入、输出和失败条件的业务动作。
+TIDE 的 [analysis_tools.py](tide/agent-service/src/tide_agent/analysis_tools.py) 提供指标、合约对比、价差和期限结构工具。每个工具表达一个可说明输入、输出和失败条件的业务动作。
 
 ```python
 @tool
@@ -39,7 +39,7 @@ async def calculate_spread(
 
 ## 3. 哪些参数不应该由模型生成
 
-看 [research_tools.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/research_tools.py) 的外层函数：
+看 [research_tools.py](tide/agent-service/src/tide_agent/research_tools.py) 的外层函数：
 
 ```python
 def research_tools(service, task):
@@ -80,7 +80,7 @@ TIDE 的固定工具保留业务返回的来源和覆盖信息；K 线等工具�
   -> 执行业务并返回结果
 ```
 
-当前内置工具的自动批准名单在 [task_queue.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/task_queue.py)。通用工具启停在 [tools/service.py](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/agent-service/src/tide_agent/tools/service.py) 校验，业务读取权限在业务服务的 [AgentWorker](https://github.com/StarWink0712/TIDE/blob/9938f90e9c0f04424b39b696d28b11fff745558c/business-service/src/tide_business/runtime/agent_worker.py) 校验。
+当前内置工具的自动批准名单在 [task_queue.py](tide/agent-service/src/tide_agent/task_queue.py)。通用工具启停在 [tools/service.py](tide/agent-service/src/tide_agent/tools/service.py) 校验，业务读取权限在业务服务的 [AgentWorker](tide/business-service/src/tide_business/runtime/agent_worker.py) 校验。
 
 “只读工具”是应用根据真实实现作出的判断，不能因为导入包自称只读就自动授权。搜索结果、网页正文和 Skill 描述也不负责授予权限。
 

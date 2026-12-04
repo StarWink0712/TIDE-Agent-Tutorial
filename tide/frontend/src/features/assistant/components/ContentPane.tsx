@@ -62,6 +62,7 @@ export default function ContentPane({
                   aria-selected={id === active.id}
                   aria-controls="assistant-content-panel"
                   id={`content-tab-${id}`}
+                  title={version.title}
                   onClick={() => select(id)}
                 >
                   <Icon
@@ -107,7 +108,7 @@ export default function ContentPane({
         >
           <header className="assistant-content-heading">
             <div>
-              <h2>{shown.title}</h2>
+              {shown.title !== current.title && <h2>{shown.title}</h2>}
               <span>
                 {shown.body.kind === "watchboard"
                   ? "行情看板"
@@ -199,7 +200,9 @@ export default function ContentPane({
               </button>
             </div>
           </header>
-          <div className="assistant-content-renderer">
+          <div
+            className={`assistant-content-renderer assistant-content-renderer-${shown.body.kind}`}
+          >
             {shown.body.kind === "watchboard" ? (
               renderBoard(shown.body, active.id)
             ) : shown.body.kind === "code" ? (

@@ -40,9 +40,7 @@ function BoardChart({
             {contract.name} <span>{contract.code}</span>
           </h3>
           <div className="market-watchboard-price">
-            <strong className={contract.change >= 0 ? "up" : "down"}>
-              {formatPrice(contract.price, contract.decimals)}
-            </strong>
+            <strong>{formatPrice(contract.price, contract.decimals)}</strong>
             <span className={contract.change >= 0 ? "up" : "down"}>
               {Number.isFinite(contract.change)
                 ? `${contract.change > 0 ? "+" : ""}${contract.change.toFixed(2)}%`
@@ -50,13 +48,23 @@ function BoardChart({
             </span>
           </div>
         </div>
-        <Link
-          to={`/market/${encodeURIComponent(contract.id)}`}
-          className="text-button"
-        >
-          打开看盘
-          <Icon name="arrow" size={13} />
-        </Link>
+        <div className="market-watchboard-meta">
+          <span>{contract.unit}</span>
+          <span>
+            持仓量{" "}
+            {Number.isFinite(contract.positionValue)
+              ? contract.positionValue.toLocaleString("zh-CN")
+              : "—"}{" "}
+            手
+          </span>
+          <Link
+            to={`/market/${encodeURIComponent(contract.id)}`}
+            className="text-button"
+          >
+            打开看盘
+            <Icon name="arrow" size={13} />
+          </Link>
+        </div>
       </header>
       <div className="market-watchboard-chart-bar">
         <span>

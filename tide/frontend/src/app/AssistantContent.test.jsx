@@ -58,6 +58,13 @@ it("opens a live board, releases its subscriptions when hidden, and reopens a cl
     screen.getByRole("complementary", { name: "内容工作区" }),
   ).toHaveTextContent("买一");
   expect(screen.getByRole("tabpanel")).toHaveTextContent("cu2701");
+  expect(screen.getByRole("tab", { name: "金属看板" })).toHaveAttribute(
+    "title",
+    "金属看板",
+  );
+  expect(
+    screen.queryByRole("heading", { name: "金属看板" }),
+  ).not.toBeInTheDocument();
   expect(
     await screen.findByRole("img", { name: /沪铜.*1分钟K线与成交量/ }),
   ).toBeInTheDocument();
@@ -110,13 +117,45 @@ it("edits versions without replacing other tabs and restores prior content", asy
   expect(screen.getByTitle("关联内容 v2")).toHaveTextContent("修改后看板");
   await user.selectOptions(screen.getByLabelText("内容版本"), "1");
   expect(screen.getByTitle("关联内容 v1")).toHaveTextContent("金属看板");
+  expect(screen.getByRole("heading", { name: "金属看板" })).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "恢复此版本" }));
   expect(screen.getByTitle("关联内容 v3")).toHaveTextContent("金属看板");
+  expect(
+    screen.queryByRole("heading", { name: "金属看板" }),
+  ).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "收起内容" }));
   await user.click(screen.getByRole("button", { name: "新对话", exact: true }));
   expect(
     screen.queryByRole("complementary", { name: "内容工作区" }),
   ).not.toBeInTheDocument();
+});
+it("keeps the selected contract summary and chart aligned when switching board rows", async () => {
+  const user = setup();
+  await createBoard(user);
+  await user.click(screen.getByRole("button", { name: "编辑", exact: true }));
+  const editor = within(screen.getByRole("dialog", { name: "编辑看板" }));
+  await user.selectOptions(editor.getByLabelText("合约跟踪方式"), "fixed");
+  await user.type(editor.getByLabelText("搜索看板合约"), "铁矿石");
+  await user.click(editor.getByRole("checkbox", { name: /铁矿石.*i2701/ }));
+  await user.click(editor.getByRole("button", { name: "保存修改" }));
+  const board = within(screen.getByRole("tabpanel"));
+  await user.click(board.getByRole("button", { name: /铁矿石.*i2701/ }));
+  const summary = within(board.getByRole("region", { name: "看板价格走势" }));
+  const iron = mockMarketData.contracts.find((item) => item.id === "DCE.i2701");
+  expect(summary.getByRole("heading", { name: /铁矿石.*i2701/ })).toBeVisible();
+  expect(
+    summary.getByText(
+      `持仓量 ${iron.positionValue.toLocaleString("zh-CN")} 手`,
+    ),
+  ).toBeVisible();
+  expect(summary.getByText(iron.unit)).toBeVisible();
+  expect(
+    await summary.findByRole("img", { name: /铁矿石.*K线与成交量/ }),
+  ).toBeVisible();
+  expect(summary.getByRole("link", { name: "打开看盘" })).toHaveAttribute(
+    "href",
+    `/market/${encodeURIComponent(iron.id)}`,
+  );
 });
 it("opens the same board editor from the slash command", async () => {
   const user = setup();

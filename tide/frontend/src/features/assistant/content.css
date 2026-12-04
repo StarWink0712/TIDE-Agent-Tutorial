@@ -10,6 +10,29 @@
   grid-template-columns: minmax(0, 1fr);
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.assistant-content-layout .assistant-chat.panel,
+.assistant-content-layout .assistant-conversations.panel,
+.assistant-content-layout .assistant-content-pane.panel {
+  border: 0;
+  border-radius: 0;
+}
+.assistant-content-layout > .panel-resize-handle {
+  background: linear-gradient(
+    to right,
+    transparent 3px,
+    var(--line) 3px,
+    var(--line) 4px,
+    transparent 4px
+  );
+}
+.assistant-content-layout > .panel-resize-handle:hover,
+.assistant-content-layout > .panel-resize-handle:focus-visible {
+  background: var(--accent-soft);
 }
 .assistant-content-layout.with-rail:not(.with-content) {
   grid-template-columns: var(--conversation-width) 7px minmax(0, 1fr);
@@ -52,8 +75,7 @@
   z-index: 15;
   box-shadow: 8px 0 32px var(--shadow-color);
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border-right: 1px solid var(--line);
   padding-bottom: 10px;
 }
 .assistant-content-rail.overlay > .text-button {
@@ -71,10 +93,10 @@
 .assistant-content-pane-top {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  min-height: 42px;
+  border-bottom: 1px solid var(--line-soft);
+  min-height: 50px;
   padding-right: 8px;
-  background: var(--raised);
+  background: var(--surface);
 }
 .assistant-content-tabs {
   display: flex;
@@ -85,7 +107,6 @@
 .assistant-content-tabs > div {
   display: flex;
   align-items: center;
-  border-right: 1px solid var(--line);
   border-bottom: 2px solid transparent;
   padding: 0 5px;
   flex-shrink: 0;
@@ -94,12 +115,14 @@
 .assistant-content-tabs > .active {
   border-bottom-color: var(--accent);
   background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
 }
 .assistant-content-tabs [role="tab"] {
   display: flex;
   gap: 7px;
   align-items: center;
-  padding: 11px 7px;
+  padding: 14px 7px;
   font-size: 13px;
   text-align: left;
   white-space: nowrap;
@@ -125,7 +148,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 6px 18px;
   border-bottom: 1px solid var(--line-soft);
 }
 .assistant-content-heading h2 {
@@ -151,6 +174,10 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
+}
+.assistant-content-renderer-watchboard {
+  display: flex;
+  flex-direction: column;
 }
 .assistant-content-code {
   margin: 0;
@@ -183,7 +210,8 @@
 }
 .with-content .assistant-chat-header {
   flex-wrap: wrap;
-  padding: 10px 12px;
+  min-height: 50px;
+  padding: 8px 16px;
   gap: 6px;
 }
 .with-content .assistant-chat-actions {

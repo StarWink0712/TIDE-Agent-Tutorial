@@ -4,7 +4,7 @@ import Icon from "../../../shared/ui/Icon.jsx";
 import { ConnectionBadge } from "../../settings/components/ConnectionStatus.jsx";
 import TradingSettings from "./TradingSettings.jsx";
 
-export default function AccountBar({ manage }) {
+export default function AccountBar({ manage, extra = null }) {
   const { workspace, activeAccount, selectAccount, setWorkspace } =
     useTrading();
   return (
@@ -55,6 +55,7 @@ export default function AccountBar({ manage }) {
         <Icon name="settings" size={14} />
         管理账户
       </button>
+      {extra}
     </div>
   );
 }

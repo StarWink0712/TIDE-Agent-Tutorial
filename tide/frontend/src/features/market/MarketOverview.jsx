@@ -31,6 +31,8 @@ export default function MarketOverview({
   openResearch,
   openRangeResearch,
   openDigestInAssistant,
+  createBoardFromComparison,
+  askAssistantWithComparison,
   configureConnection,
   alertAction,
 }) {
@@ -94,42 +96,47 @@ export default function MarketOverview({
     }));
   };
 
+  const dataReady = !!resource.packet && marketContracts.length > 0;
+  const overviewActions = (
+    <>
+      <button
+        className={`button secondary ${panels.layout.rankingsOpen ? "selected" : ""}`}
+        aria-expanded={panels.layout.rankingsOpen}
+        aria-controls="market-rankings"
+        disabled={panels.disabled}
+        onClick={() =>
+          panels.change({ rankingsOpen: !panels.layout.rankingsOpen })
+        }
+      >
+        <Icon name="layers" size={14} />
+        行情排行
+      </button>
+      <span className="snapshot">
+        <Icon name="clock" size={13} />
+        {statusTime(resource.packet?.updatedAt)}
+      </span>
+      <button className="button secondary" onClick={manageFavorites}>
+        <Icon name="star" size={14} />
+        管理自选
+      </button>
+      <button
+        className="button primary"
+        onClick={() => openContract(selectedId)}
+      >
+        <Icon name="chart" size={15} />
+        进入看盘
+      </button>
+    </>
+  );
+
   return (
     <main className="market-overview">
-      <section className="page-heading">
-        <div>
-          <h1>市场总览</h1>
-        </div>
-        <div className="heading-actions">
-          <button
-            className="button secondary"
-            aria-expanded={panels.layout.rankingsOpen}
-            aria-controls="market-rankings"
-            disabled={panels.disabled}
-            onClick={() =>
-              panels.change({ rankingsOpen: !panels.layout.rankingsOpen })
-            }
-          >
-            <Icon name="layers" size={15} />
-            行情排行
-          </button>
-          <span className="snapshot">
-            <Icon name="clock" size={14} />
-            {statusTime(resource.packet?.updatedAt)}
-          </span>
-          <button className="button secondary" onClick={manageFavorites}>
-            <Icon name="star" size={15} />
-            管理自选
-          </button>
-          <button
-            className="button primary"
-            onClick={() => openContract(selectedId)}
-          >
-            <Icon name="chart" size={16} />
-            进入看盘
-          </button>
-        </div>
-      </section>
+      <h1 className="visually-hidden">市场总览</h1>
+      {!dataReady && (
+        <section className="market-overview-toolbar">
+          <div className="market-overview-actions">{overviewActions}</div>
+        </section>
+      )}
       <DataState
         resource={resource}
         title="行情数据"
@@ -143,6 +150,7 @@ export default function MarketOverview({
           favoriteCount={favorites.length}
           openContract={openContract}
           showRankings={panels.layout.rankingsOpen}
+          actions={overviewActions}
         />
         <section className="quote-market panel" aria-label="市场报价表">
           <MarketQuoteFilters
@@ -221,7 +229,6 @@ export default function MarketOverview({
         <Modal
           title="自选变化摘要"
           className="market-digest-drawer"
-          eyebrow="WATCHLIST / CHANGE DIGEST"
           closeLabel="关闭自选摘要"
           close={() => setDigestOpen(false)}
         >
@@ -246,6 +253,16 @@ export default function MarketOverview({
           toggleComparison={toggleComparison}
           clear={() => setComparisonIds([])}
           open={() => setComparing(true)}
+          createBoard={
+            createBoardFromComparison
+              ? () => createBoardFromComparison(comparisonIds)
+              : undefined
+          }
+          askAssistant={
+            askAssistantWithComparison
+              ? () => askAssistantWithComparison(compared)
+              : undefined
+          }
         />
       )}
       {comparing && (

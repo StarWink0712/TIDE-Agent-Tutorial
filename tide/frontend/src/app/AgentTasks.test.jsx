@@ -84,6 +84,9 @@ it("continues automatic tools without confirmation across assistant and market",
   const task = await send(user, control);
   emitApproval(control, task);
   await waitFor(() => expect(control.decisions).toHaveLength(1));
+  expect(document.querySelector(".agent-task-inline-label")).toHaveTextContent(
+    task.snapshot.tools[0].name,
+  );
   expect(control.decisions[0]).toEqual({
     taskId: task.id,
     callId: "lookup",

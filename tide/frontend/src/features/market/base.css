@@ -6,6 +6,7 @@
   font-size: var(--text-sm);
   color: var(--secondary);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .snapshot > span {
   color: var(--muted);
@@ -76,10 +77,31 @@
 }
 .change {
   font: 500 var(--text-sm) var(--mono);
+  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 5px;
+}
+.quote-change-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-chip);
+  font: 500 var(--text-xs) var(--mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  background: var(--recessed);
+  color: var(--secondary);
+}
+.quote-change-pill.up {
+  background: var(--up-soft);
+  color: var(--up);
+}
+.quote-change-pill.down {
+  background: var(--down-soft);
+  color: var(--down);
 }
 .change small {
   font:

@@ -12,7 +12,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --mono: "Avenir Next", "SFMono-Regular", Menlo, monospace;
+  --mono:
+    "SFMono-Regular", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 * {
   box-sizing: border-box;
@@ -158,12 +159,12 @@ h1 {
   padding-top: 19px;
 }
 .button {
-  min-height: 40px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: var(--text-base);
   font-weight: 500;
   padding: 0 13px;
@@ -191,7 +192,7 @@ h1 {
 }
 .panel {
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-shell);
   background: var(--surface);
   overflow: hidden;
 }
@@ -216,18 +217,19 @@ h1 {
   padding: 1px 6px;
   border-radius: 4px;
   font: var(--text-sm) var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .search-field {
   display: flex;
   align-items: center;
   gap: 7px;
   min-width: 0;
-  height: 40px;
+  height: 36px;
   margin: 0 14px;
-  padding: 0 9px;
+  padding: 0 10px;
   background: var(--raised);
-  border: 1px solid var(--line-soft);
-  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   color: var(--muted);
 }
 .search-field input {
@@ -240,7 +242,7 @@ h1 {
 }
 .search-field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--shadow-color);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 .search-field input::placeholder {
   color: var(--secondary);

@@ -1,10 +1,13 @@
 .market-quote-tools {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .market-quote-tools .button {
   white-space: nowrap;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: var(--text-xs);
 }
 .market-quote-tools [aria-expanded="true"] {
   background: var(--recessed);
@@ -211,22 +214,33 @@
 }
 .market-research-tools {
   display: grid;
-  grid-template-columns: 222px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
+  grid-template-columns: 232px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-shell);
+  background: var(--surface);
+  overflow: hidden;
+  min-height: calc(100dvh - 122px);
+}
+.market-research-tools > .panel {
+  border: 0;
+  border-radius: 0;
 }
 .market-task-nav {
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 226px);
+  background: var(--raised);
+  border-right: 1px solid var(--line);
   min-height: 400px;
 }
 .market-task-nav > .search-field {
   flex-shrink: 0;
   width: 100%;
   min-width: 0;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+  background: var(--surface);
 }
 .market-task-nav input {
   min-width: 0;
@@ -288,28 +302,28 @@
   line-height: 1.8;
 }
 .market-task-content {
-  padding: 22px;
+  padding: 20px 24px;
   min-width: 0;
 }
 .market-task-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 25px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
   gap: 16px;
 }
 .market-task-heading > button {
   flex-shrink: 0;
 }
 .market-task-heading h2 {
-  font-size: 23px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 600;
 }
 .market-task-heading p {
-  margin-top: 8px;
-  font-size: 14px;
+  margin-top: 4px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .market-sdk-form {
@@ -490,15 +504,15 @@
 .comparison-dock {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   position: sticky;
-  bottom: 16px;
+  bottom: 10px;
   z-index: 5;
-  margin-top: 18px;
-  padding: 15px 20px;
-  background: var(--raised);
+  margin-top: 8px;
+  padding: 10px 16px;
+  background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--radius-chat);
   box-shadow: 0 8px 28px var(--shadow-color);
   backdrop-filter: blur(12px);
 }
@@ -506,14 +520,21 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  gap: 3px;
+  gap: 1px;
 }
-.comparison-dock .eyebrow {
-  font-size: 12px;
+.comparison-dock-label {
+  font-size: 11px;
+  color: var(--muted);
 }
 .comparison-dock strong {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.comparison-dock .button {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: var(--text-xs);
 }
 .comparison-chips {
   flex: 1;
@@ -570,14 +591,17 @@
 .comparison-empty {
   padding: 60px 24px;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 50%, var(--raised), transparent 70%);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--raised),
+    transparent 70%
+  );
 }
 .comparison-empty h3 {
-  font:
-    25px/1.7 "Songti SC",
-    "Noto Serif CJK SC",
-    serif;
-  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 8px;
 }
 .comparison-empty p {
   color: var(--muted);

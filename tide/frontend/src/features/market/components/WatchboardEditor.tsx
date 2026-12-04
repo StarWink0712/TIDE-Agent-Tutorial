@@ -10,26 +10,43 @@ import Icon from "../../../shared/ui/Icon.jsx";
 
 export default function WatchboardEditor({
   initial,
+  prefillSymbols = [],
   title,
   save,
   close,
 }: {
   initial?: WatchboardBody;
+  prefillSymbols?: string[];
   title: string;
   save: (title: string, body: WatchboardBody) => void | Promise<void>;
   close: () => void;
 }) {
   const { contracts } = useMarketData();
   const [name, setName] = useState(title);
-  const [symbols, setSymbols] = useState(initial?.symbols ?? []);
+  const [symbols, setSymbols] = useState(() => {
+    if (initial) return initial.symbols;
+    return [...new Set(prefillSymbols)]
+      .filter(
+        (id) =>
+          id &&
+          id.length <= 128 &&
+          (!contracts.length || contracts.some((item) => item.id === id)),
+      )
+      .slice(0, 16);
+  });
   const [columns, setColumns] = useState<BoardColumn[]>(
-    initial?.columns ?? ["last", "bid", "ask"],
+    initial?.columns ??
+      (prefillSymbols.length
+        ? ["last", "change", "position"]
+        : ["last", "bid", "ask"]),
   );
   const [period, setPeriod] = useState<WatchboardBody["period"]>(
-    initial?.period ?? "1分钟",
+    initial?.period ?? (prefillSymbols.length ? "日K" : "1分钟"),
   );
   const [query, setQuery] = useState("");
-  const [mode, setMode] = useState("main");
+  const [mode, setMode] = useState(() =>
+    symbols.some((id) => !id.startsWith("KQ.m@")) ? "fixed" : "main",
+  );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const options = contracts

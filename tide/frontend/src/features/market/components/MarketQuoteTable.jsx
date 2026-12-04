@@ -70,7 +70,8 @@ export default function MarketQuoteTable({
         </thead>
         <tbody>
           {visible.map((contract) => {
-            const priceClass = contract.change > 0 ? "up" : "down";
+            const priceClass =
+              contract.change > 0 ? "up" : contract.change < 0 ? "down" : "";
             return (
               <tr
                 key={contract.id}
@@ -119,12 +120,19 @@ export default function MarketQuoteTable({
                   <td
                     key={column.key}
                     className={
-                      ["price", "change", "changeAmount"].includes(column.key)
+                      ["price", "changeAmount"].includes(column.key)
                         ? priceClass
                         : ""
                     }
                   >
-                    {quoteValue(contract, column.key)}
+                    {column.key === "change" &&
+                    Number.isFinite(contract.change) ? (
+                      <span className={`quote-change-pill ${priceClass}`}>
+                        {quoteValue(contract, column.key)}
+                      </span>
+                    ) : (
+                      quoteValue(contract, column.key)
+                    )}
                   </td>
                 ))}
                 <td>

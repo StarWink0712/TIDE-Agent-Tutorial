@@ -259,7 +259,6 @@ export default function OrderTicket({ contract, book, closePosition }) {
       {confirming && (
         <Modal
           title="核对委托"
-          eyebrow="ORDER CONFIRMATION"
           close={() => setConfirming(null)}
           closeLabel="返回修改委托"
         >

@@ -41,7 +41,7 @@
   width: min(520px, calc(100vw - 36px));
   max-height: 85vh;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--radius-chat);
   padding: 24px;
   color: var(--ink);
   box-shadow: 0 24px 100px var(--shadow-color);
@@ -57,8 +57,8 @@
   margin-bottom: 14px;
 }
 .modal-header h2 {
-  font-size: 25px;
-  margin-top: 6px;
+  font-size: 20px;
+  margin-top: 2px;
   font-weight: 600;
 }
 .modal-description {

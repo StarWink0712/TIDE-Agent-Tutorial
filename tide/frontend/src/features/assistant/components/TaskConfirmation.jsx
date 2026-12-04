@@ -114,7 +114,6 @@ export default function TaskConfirmation({
   return (
     <Modal
       title={retryOf ? "确认重试分析" : "确认发起任务"}
-      eyebrow="AGENT / CONTEXT"
       close={close}
       className="agent-task-confirmation"
     >

@@ -176,7 +176,11 @@ it("exports only allowed fields and omits draft bodies, follow-ups and derived d
 });
 
 it("keeps arbitrary text inert in Markdown while including source, data range, time and notes", () => {
-  const record = captureResearchRecord(researchConversation());
+  const record = captureResearchRecord(
+    researchConversation(),
+    "saved-research",
+    "2026-12-01T02:30:00.000Z",
+  );
   record.title = '<img src=x onerror="alert(1)"> [link](javascript:evil)';
   record.notes = "```\n<script>alert(1)</script>\n[link](javascript:evil)\n```";
   const exported = buildRecordExport(

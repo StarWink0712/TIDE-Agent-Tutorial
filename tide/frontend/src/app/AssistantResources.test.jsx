@@ -41,7 +41,7 @@ async function createDocument(user, name = "AGENTS.md") {
 }
 
 it("keeps chat controls compact and moves Skill/MCP management into conversation configuration", async () => {
-  const { user } = setup();
+  const { user } = setup({ taskPreview: true });
   expect(
     await screen.findByRole("region", { name: "对话内容" }),
   ).toBeInTheDocument();

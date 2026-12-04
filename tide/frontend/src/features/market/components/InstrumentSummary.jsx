@@ -10,11 +10,12 @@ export default function InstrumentSummary({
   alertAction,
 }) {
   const number = (value) => formatPrice(value, contract.decimals);
+  const dirClass =
+    contract.change > 0 ? "up" : contract.change < 0 ? "down" : "";
   return (
     <>
-      {" "}
       <div className="instrument-header">
-        <div>
+        <div className="instrument-identity">
           <div className="instrument-title">
             <h2>
               {contract.name} <span>{contract.code}</span>
@@ -30,10 +31,8 @@ export default function InstrumentSummary({
             </button>
           </div>
           <div className="instrument-price">
-            <strong className={contract.change > 0 ? "up" : "down"}>
-              {number(contract.price)}
-            </strong>
-            <span className={contract.change > 0 ? "up" : "down"}>
+            <strong className={dirClass}>{number(contract.price)}</strong>
+            <span className={`quote-change-pill ${dirClass}`}>
               {formatChange(contract.change)}
             </span>
             <small>{contract.unit}</small>

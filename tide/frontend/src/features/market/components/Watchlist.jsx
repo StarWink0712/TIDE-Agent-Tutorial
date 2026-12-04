@@ -41,7 +41,6 @@ export default function Watchlist({
           placeholder="搜索名称 / 代码"
           aria-label="搜索自选合约"
         />
-        <kbd>⌘ K</kbd>
       </label>
       <label className="watchlist-category">
         <span>品种</span>

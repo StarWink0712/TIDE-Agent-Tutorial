@@ -30,6 +30,7 @@ it("uses current brush inputs and detaches the listener before disposing the cha
   );
   const model = {
     height: 400,
+    mainGrid: { top: 20, height: 290 },
     panels: [],
     times: [100, 200, 300],
     option: { dataZoom: [{ type: "inside" }] },
@@ -91,6 +92,7 @@ it("applies time windows silently, preserves them across prepends and lets new r
   );
   const model = {
     height: 330,
+    mainGrid: { top: 20, height: 220 },
     times: [100, 200, 300],
     panels: [],
     option: { dataZoom: [{ start: 0, end: 100 }] },
@@ -144,13 +146,14 @@ it("applies time windows silently, preserves them across prepends and lets new r
 it("restores a stationary tooltip after chart updates and clears it on leave or a different contract", () => {
   const model = {
     height: 330,
+    mainGrid: { top: 20, height: 220 },
     times: [100, 200],
     panels: [],
     option: { dataZoom: [{ start: 0, end: 100 }] },
   };
   const props = { model, contract: { id: "CU", name: "铜" }, period: "日K" };
   const { rerender } = render(<MarketChart {...props} />);
-  const image = screen.getByRole("img");
+  const image = screen.getByRole("img", { name: /铜 日K行情图/ });
   fireEvent.mouseMove(image, { clientX: 120, clientY: 80 });
   chart.dispatchAction.mockClear();
   rerender(<MarketChart {...props} model={{ ...model }} />);

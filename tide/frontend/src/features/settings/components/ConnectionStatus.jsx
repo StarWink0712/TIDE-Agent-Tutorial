@@ -105,7 +105,6 @@ export default function ConnectionStatus() {
       {open && (
         <Modal
           title="连接与诊断"
-          eyebrow="CONNECTIONS"
           close={() => {
             setOpen(false);
             setPreview(null);

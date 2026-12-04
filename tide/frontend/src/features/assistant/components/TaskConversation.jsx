@@ -40,7 +40,7 @@ function ApprovalCard({ task, call }) {
       className="agent-task-approval"
       aria-label={`工具确认 ${call.tool.name}`}
     >
-      <span className="eyebrow">PERMISSION REQUEST</span>
+      <span className="agent-task-badge">需要确认</span>
       <h3>{call.tool.name}</h3>
       <p>
         {call.tool.serviceName} · {call.tool.version}
@@ -84,9 +84,9 @@ function ApprovalCard({ task, call }) {
     </section>
   );
 }
-function TaskExecutionDetails({ task }) {
+function TaskExecutionDetails({ task, defaultOpen = true }) {
   return (
-    <details className="agent-task-steps" open>
+    <details className="agent-task-steps" open={defaultOpen}>
       <summary>
         执行记录 <span>{task.steps.length + task.calls.length}</span>
       </summary>
@@ -134,6 +134,79 @@ function TaskExecutionDetails({ task }) {
           {call.error && <p>{failureMessages[call.error]}</p>}
         </details>
       ))}
+    </details>
+  );
+}
+function InlineExecutionSummary({ task, active }) {
+  const [expanded, setExpanded] = useState(active);
+  const totalDuration = task.calls.reduce(
+    (sum, call) => sum + (call.durationMs ?? 0),
+    0,
+  );
+  const activeLabel =
+    task.calls.findLast((call) =>
+      ["running", "approved", "approving", "waiting"].includes(call.status),
+    )?.tool.name ||
+    task.steps.at(-1)?.title ||
+    "正在处理";
+  const parts = [];
+  if (task.steps.length) parts.push(`${task.steps.length} 个步骤`);
+  if (task.calls.length) parts.push(`${task.calls.length} 次工具调用`);
+  if (!active && totalDuration > 0) {
+    parts.push(
+      totalDuration >= 1000
+        ? `${(totalDuration / 1000).toFixed(1)}s`
+        : `${totalDuration} ms`,
+    );
+  }
+  return (
+    <details
+      className={`agent-task-inline-steps ${active ? "is-active" : ""}`}
+      open={expanded}
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
+    >
+      <summary role={active ? "status" : undefined}>
+        <span className="agent-task-inline-dot" aria-hidden="true" />
+        <span className="agent-task-inline-label">
+          {active ? activeLabel : `已执行 ${parts.join(" · ")}`}
+        </span>
+        {active && parts.length > 0 && (
+          <span className="agent-task-inline-meta">{parts.join(" · ")}</span>
+        )}
+        <Icon name="down" size={13} className="agent-task-inline-chevron" />
+      </summary>
+      <div className="agent-task-inline-body">
+        {task.steps.length > 0 && (
+          <ol>
+            {task.steps.map((step) => (
+              <li key={step.id} className={step.status}>
+                <span className="agent-task-step-dot" />
+                <span>{step.title}</span>
+                <small>
+                  {step.status === "completed"
+                    ? "已完成"
+                    : step.status === "failed"
+                      ? "失败"
+                      : "执行中"}
+                </small>
+              </li>
+            ))}
+          </ol>
+        )}
+        {task.calls.length > 0 && (
+          <ul>
+            {task.calls.map((call) => (
+              <li key={call.id}>
+                <strong>{call.tool.name}</strong>
+                <span>
+                  {callLabels[call.status]}
+                  {call.durationMs !== null && ` · ${call.durationMs} ms`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </details>
   );
 }
@@ -302,13 +375,13 @@ function TaskMessage({
         </div>
       ) : (
         <>
-          {taskActive(shown) &&
-            (shown.steps.length > 0 || shown.calls.length > 0) && (
-              <p className="agent-task-progress" role="status">
-                {shown.calls.findLast((call) => call.status === "running")?.tool
-                  .name || shown.steps.at(-1)?.title}
-              </p>
-            )}
+          {(shown.steps.length > 0 || shown.calls.length > 0) && (
+            <InlineExecutionSummary
+              key={`${shown.id}-${taskActive(shown) ? "live" : "done"}`}
+              task={shown}
+              active={taskActive(shown)}
+            />
+          )}
           <section className="agent-task-result" aria-label="任务正文">
             <div className="assistant-message-author">
               <span className="research-emblem">T</span>

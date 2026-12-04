@@ -5,6 +5,7 @@ import { usePreferences } from "../features/settings/model/PreferencesContext";
 import { useMarketWorkspace } from "../features/market/model/MarketWorkspaceContext";
 import FavoritesDialog from "../features/market/components/FavoritesDialog.jsx";
 import AboutDialog from "./AboutDialog.jsx";
+import QuickSwitcher from "./QuickSwitcher";
 import RouteErrorBoundary from "./RouteErrorBoundary.jsx";
 import { AccountStatus } from "../features/trading/components/AccountBar.jsx";
 import { useLocalConfig } from "../shared/lib/LocalConfig";
@@ -24,6 +25,7 @@ export default function AppShell() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   const [toast, setToast] = useState("");
   const isMarket = pathname.startsWith("/market");
   const isTrading = pathname.startsWith("/trade");
@@ -46,6 +48,21 @@ export default function AppShell() {
     const timer = setTimeout(() => setToast(""), 2600);
     return () => clearTimeout(timer);
   }, [toast]);
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k" &&
+        !favoritesOpen &&
+        !aboutOpen
+      ) {
+        event.preventDefault();
+        setSwitcherOpen((current) => !current);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [favoritesOpen, aboutOpen]);
   return (
     <ThemeContext value={theme}>
       <WorkspaceLayoutContext
@@ -128,15 +145,28 @@ export default function AppShell() {
               <div className="breadcrumb">
                 <strong>{pageTitle}</strong>
               </div>
+              <button
+                type="button"
+                className="topbar-jump"
+                aria-label="全局快速跳转"
+                onClick={() => setSwitcherOpen(true)}
+              >
+                <Icon name="search" size={14} />
+                <span>搜索合约 / 研究工具</span>
+                <kbd>⌘K</kbd>
+              </button>
               <div className="topbar-right">
-                <ThemeSwitch
-                  theme={theme}
-                  change={setTheme}
-                  disabled={
-                    storage.loading || storage.pending || storage.blocked
-                  }
-                />
-                <ConnectionStatus />
+                <div className="topbar-status-group">
+                  <ConnectionStatus />
+                  <span className="demo-badge">
+                    <span className="status-dot" />
+                    {dataService?.available
+                      ? dataService.status?.phase === "connected"
+                        ? "天勤数据"
+                        : "行情未连接"
+                      : "模拟数据"}
+                  </span>
+                </div>
                 {(storage.loading || storage.pending) && (
                   <span className="snapshot" role="status">
                     {storage.loading ? "读取中…" : "保存中…"}
@@ -144,14 +174,13 @@ export default function AppShell() {
                 )}
                 <AlertsMenu />
                 <AccountStatus manage={() => navigate("/accounts")} />
-                <span className="demo-badge">
-                  <span className="status-dot" />
-                  {dataService?.available
-                    ? dataService.status?.phase === "connected"
-                      ? "天勤数据"
-                      : "行情未连接"
-                    : "模拟数据"}
-                </span>
+                <ThemeSwitch
+                  theme={theme}
+                  change={setTheme}
+                  disabled={
+                    storage.loading || storage.pending || storage.blocked
+                  }
+                />
                 <button
                   className="icon-button"
                   aria-label="查看使用帮助"
@@ -186,6 +215,9 @@ export default function AppShell() {
             />
           )}
           {aboutOpen && <AboutDialog close={() => setAboutOpen(false)} />}
+          {switcherOpen && (
+            <QuickSwitcher close={() => setSwitcherOpen(false)} />
+          )}
           {toast && (
             <div className="toast" role="status">
               <Icon name="check" size={16} />

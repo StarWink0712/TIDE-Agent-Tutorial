@@ -17,6 +17,7 @@ export interface ContentRenderers {
     title: string,
     save: (title: string, body: WatchboardBody) => Promise<void>,
     close: () => void,
+    prefillSymbols?: string[],
   ) => ReactNode;
 }
 export default function ContentWorkspace({
@@ -47,11 +48,20 @@ export default function ContentWorkspace({
     version?: ContentVersion;
   } | null>(null);
   const editor = params.get("create") === "watchboard" ? {} : editing;
+  const prefillSymbols =
+    params.get("create") === "watchboard"
+      ? (params.get("symbols") ?? "")
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
+          .slice(0, 16)
+      : [];
   const closeEditor = () => {
     setEditor(null);
-    if (params.has("create")) {
+    if (params.has("create") || params.has("symbols")) {
       const next = new URLSearchParams(params);
       next.delete("create");
+      next.delete("symbols");
       setParams(next, { replace: true });
     }
   };
@@ -175,6 +185,7 @@ export default function ContentWorkspace({
             closeEditor();
           },
           closeEditor,
+          editor.id ? undefined : prefillSymbols,
         )}
     </section>
   );

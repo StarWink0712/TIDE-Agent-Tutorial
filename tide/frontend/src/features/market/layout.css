@@ -1,5 +1,5 @@
 .market-page {
-  height: calc(100dvh - 54px);
+  height: calc(100dvh - 48px);
   min-height: 660px;
   padding: 0 14px 10px;
   display: flex;
@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: 38px;
   flex-shrink: 0;
 }
 .market-page-toolbar .detail-back {
@@ -45,13 +45,17 @@
   gap: 0;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--radius-shell) var(--radius-shell) 0 0;
   overflow: hidden;
   flex-shrink: 0;
   background: var(--surface);
 }
 .market-page .market-card {
-  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
   border: 0;
   border-right: 1px solid var(--line);
   border-radius: 0;
@@ -67,14 +71,29 @@
   background: var(--accent-soft);
   box-shadow: inset 0 -2px var(--accent);
 }
+.market-page .market-card-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 0;
+  font-size: var(--text-xs);
+}
+.market-page .market-card-top small {
+  font-size: 11px;
+  color: var(--muted);
+}
 .market-page .market-card-body {
-  margin-top: 6px;
+  margin-top: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
 }
 .market-page .market-card .quote-number {
-  font-size: 18px;
+  font-size: 14px;
+  font-weight: 600;
 }
 .market-page .market-card .change {
-  font-size: 12px;
+  font-size: 11px;
 }
 .market-page .market-card .change small {
   display: none;
@@ -86,9 +105,22 @@
   min-height: 0;
   border: 1px solid var(--line);
   border-top: 0;
-  border-radius: 0 0 6px 6px;
+  border-radius: 0 0 var(--radius-shell) var(--radius-shell);
   background: var(--surface);
   overflow: hidden;
+}
+.market-page .workspace.detail-workspace > .panel-resize-handle {
+  background: linear-gradient(
+    to right,
+    transparent 3px,
+    var(--line) 3px,
+    var(--line) 4px,
+    transparent 4px
+  );
+}
+.market-page .workspace.detail-workspace > .panel-resize-handle:hover,
+.market-page .workspace.detail-workspace > .panel-resize-handle:focus-visible {
+  background: var(--accent-soft);
 }
 .market-page .detail-workspace.with-research {
   grid-template-columns: var(--watchlist-width) 7px minmax(0, 1fr) 7px var(
@@ -175,6 +207,7 @@
 .market-left-sidebar .contract-name strong,
 .market-left-sidebar .contract-quote strong {
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 .market-left-sidebar .contract-name,
 .market-left-sidebar .contract-quote {
@@ -198,7 +231,7 @@
 .market-left-sidebar .market-ai-inline {
   top: auto;
   right: auto;
-  left: 68px;
+  left: 78px;
   bottom: 7px;
   transform: none;
   padding: 0 4px;
@@ -280,25 +313,49 @@
   border-top: 1px solid var(--line);
 }
 .market-page .instrument-header {
-  padding: 14px 16px 10px;
-  gap: 8px;
+  padding: 10px 16px 8px;
+  gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
+}
+.market-page .instrument-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
 }
 .market-page .instrument-title h2 {
-  font-size: 21px;
+  font-size: 18px;
+}
+.market-page .instrument-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .market-page .instrument-price > strong {
-  font-size: 27px;
+  font-size: 24px;
+  letter-spacing: -0.6px;
 }
 .market-page .instrument-stats {
-  padding: 0 16px 12px;
-  gap: 6px;
+  padding: 6px 16px;
+  gap: 16px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--raised);
+  font-variant-numeric: tabular-nums;
 }
 .market-page .instrument-stats > div {
-  gap: 2px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
 }
 .market-page .instrument-stats span {
   font-size: 12px;
+}
+.market-page .instrument-stats strong {
+  font-family: var(--mono);
+  font-size: 13px;
 }
 .market-page .instrument-actions {
   gap: 5px;
@@ -356,7 +413,7 @@
 }
 .market-page .detail-sidebar .research-panel-header {
   flex-shrink: 0;
-  background: var(--raised);
+  background: var(--surface);
   padding: 10px 13px;
 }
 .market-page .detail-sidebar .research-panel-header h2 {
@@ -398,14 +455,17 @@
   .market-page {
     padding-inline: 10px;
   }
+  .market-page-toolbar .snapshot {
+    display: none;
+  }
   .market-page .market-card {
-    padding: 9px 10px;
+    padding: 6px 8px;
   }
   .market-page .market-card .quote-number {
-    font-size: 16px;
+    font-size: 13px;
   }
   .market-page .market-card-top small {
-    font-size: 11px;
+    display: none;
   }
   .market-page-toolbar .button {
     padding-inline: 7px;

@@ -25,20 +25,20 @@ export default function TradingPage({
   const funds = accountResource.packet?.data.funds;
   return (
     <main className="trading-page">
-      <section className="page-heading">
-        <div>
-          <h1>交易</h1>
-        </div>
-        <button
-          className="button secondary"
-          aria-pressed={researchOpen}
-          onClick={() => setResearchOpen(!researchOpen)}
-        >
-          <Icon name="agent" size={16} />
-          研究助手
-        </button>
-      </section>
-      <AccountBar manage={manageAccounts} />
+      <h1 className="visually-hidden">交易</h1>
+      <AccountBar
+        manage={manageAccounts}
+        extra={
+          <button
+            className={`button secondary trading-assistant-toggle ${researchOpen ? "selected" : ""}`}
+            aria-pressed={researchOpen}
+            onClick={() => setResearchOpen(!researchOpen)}
+          >
+            <Icon name="agent" size={15} />
+            研究助手
+          </button>
+        }
+      />
       <DataState
         resource={accountResource}
         title="账户资金"
@@ -71,14 +71,20 @@ export default function TradingPage({
                   ))}
               </select>
             </label>
-            <span className="trading-contract-price">
-              {contract.price.toLocaleString("en-US", {
-                minimumFractionDigits: contract.decimals,
-              })}
-              <small>
+            <span
+              className={`trading-contract-price ${contract.change > 0 ? "up" : contract.change < 0 ? "down" : ""}`}
+            >
+              <strong>
+                {contract.price.toLocaleString("en-US", {
+                  minimumFractionDigits: contract.decimals,
+                })}
+              </strong>
+              <span
+                className={`quote-change-pill ${contract.change > 0 ? "up" : contract.change < 0 ? "down" : ""}`}
+              >
                 {contract.change > 0 ? "+" : ""}
-                {contract.change}%
-              </small>
+                {contract.change.toFixed(2)}%
+              </span>
             </span>
           </div>
           {chart}

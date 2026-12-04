@@ -110,17 +110,6 @@ export default function MarketPage({
       ),
   ]);
   const onKey = useEffectEvent((event) => {
-    if (
-      (event.metaKey || event.ctrlKey) &&
-      event.key.toLowerCase() === "k" &&
-      !favoritesOpen
-    ) {
-      event.preventDefault();
-      setFocus(false);
-      void setShowWatchlist(true).then(() =>
-        requestAnimationFrame(() => searchRef.current?.focus()),
-      );
-    }
     if (event.key === "Escape" && !favoritesOpen) setFocus(false);
   });
   useEffect(() => {

@@ -5,11 +5,13 @@ export default function ComparisonDock({
   toggleComparison,
   clear,
   open,
+  createBoard,
+  askAssistant,
 }) {
   return (
     <div className="comparison-dock" aria-label="已选对比合约">
       <div>
-        <span className="eyebrow">COMPARE</span>
+        <span className="comparison-dock-label">已选对比</span>
         <strong>{comparisonIds.length} / 4 个合约</strong>
       </div>
       <div className="comparison-chips">
@@ -28,6 +30,18 @@ export default function ComparisonDock({
       <button className="text-button" onClick={clear}>
         清空
       </button>
+      {createBoard && (
+        <button className="button secondary" onClick={createBoard}>
+          <Icon name="grid" size={14} />
+          建看板
+        </button>
+      )}
+      {askAssistant && (
+        <button className="button secondary" onClick={askAssistant}>
+          <Icon name="agent" size={14} />
+          问助手
+        </button>
+      )}
       <button
         className="button primary"
         disabled={comparisonIds.length < 2}

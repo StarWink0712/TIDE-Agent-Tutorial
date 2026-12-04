@@ -68,6 +68,7 @@ function OverviewRoute() {
   const navigate = useNavigate();
   const dataSource = useMarketData();
   const market = useMarketWorkspace();
+  const agent = useAgentWorkspace();
   const openContract = useOpenContract();
   const { openResearch, openRangeResearch } = useResearchNavigation();
   return (
@@ -96,6 +97,26 @@ function OverviewRoute() {
       }
       openDigestInAssistant={() => navigate("/assistant?task=digest")}
       openFuturesResearch={() => navigate("/assistant?task=spread")}
+      createBoardFromComparison={(symbols) =>
+        navigate(
+          `/assistant?create=watchboard&symbols=${encodeURIComponent(symbols.join(","))}`,
+        )
+      }
+      askAssistantWithComparison={(contracts) => {
+        const labels = contracts
+          .map((item) => `${item.name}(${item.id})`)
+          .join("、");
+        const draft = labels
+          ? `对比 ${labels} 的最新走势、涨跌幅和持仓变化，梳理相对强弱和关注点。`
+          : "";
+        agent.setWorkspace((current) =>
+          addConversation(current, {
+            ...createConversation(),
+            draft,
+          }),
+        );
+        navigate("/assistant");
+      }}
     />
   );
 }
@@ -228,9 +249,10 @@ function AgentRoute() {
         renderBoard: (body, id) => (
           <Watchboard key={id} body={body} contentId={id} />
         ),
-        renderBoardEditor: (initial, title, save, close) => (
+        renderBoardEditor: (initial, title, save, close, prefillSymbols) => (
           <WatchboardEditor
             initial={initial}
+            prefillSymbols={prefillSymbols}
             title={title}
             save={save}
             close={close}

@@ -127,18 +127,18 @@ def test_configuration_change_wins_over_old_candidate_and_activation_is_immutabl
 
 
 @pytest.mark.parametrize(
-    "sample",
+    "make_sample",
     [
-        quote(age=31),
-        quote(age=-6),
-        QuoteSnapshot(symbol="SHFE.cu2701"),
-        quote(price=80000),
+        lambda: quote(age=31),
+        lambda: quote(age=-6),
+        lambda: QuoteSnapshot(symbol="SHFE.cu2701"),
+        lambda: quote(price=80000),
     ],
 )
-def test_stale_future_missing_and_unmatched_quotes_do_not_fire(storage, sample):
+def test_stale_future_missing_and_unmatched_quotes_do_not_fire(storage, make_sample):
     current = rule()
     save(storage, [current])
-    assert commit_trigger(storage, current, sample) is None
+    assert commit_trigger(storage, current, make_sample()) is None
     assert read_events(storage).items == []
 
 

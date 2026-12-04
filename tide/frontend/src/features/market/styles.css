@@ -1,18 +1,17 @@
 .market-overview {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 54px);
+  height: calc(100dvh - 48px);
   min-height: 650px;
   max-width: none;
-  padding: 0 16px 12px;
+  padding: 10px 16px 12px;
 }
-.market-overview > .page-heading {
-  min-height: 54px;
-  padding-bottom: 0;
+.market-overview-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 8px;
   flex-shrink: 0;
-}
-.market-overview h1 {
-  font-size: 20px;
 }
 .market-overview > .data-state {
   display: flex;
@@ -35,38 +34,48 @@
   max-height: none;
   min-height: 140px;
 }
-.market-breadth {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.market-breadth-bar {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  padding: 10px 14px;
-  background: var(--recessed);
+  padding: 7px 12px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-shell);
   margin-bottom: 10px;
   flex-shrink: 0;
+}
+.market-breadth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
 }
 .market-breadth > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 .market-breadth > div:not(:last-child) {
+  padding-right: 16px;
   border-right: 1px solid var(--line);
 }
 .market-breadth > div > span {
   display: block;
   color: var(--secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 .market-breadth strong {
   display: flex;
   align-items: baseline;
   gap: 5px;
   color: var(--ink);
-  font: 600 16px var(--mono);
+  font: 600 15px var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .market-breadth strong small {
   font:
@@ -91,7 +100,27 @@
 }
 .market-breadth-detail {
   display: block;
-  color: var(--secondary);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.market-overview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.market-overview-actions .button {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: var(--text-xs);
+}
+.market-overview-actions .button.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.market-overview-actions .snapshot {
+  margin-right: 2px;
   font-size: var(--text-xs);
 }
 .ranking-grid {
@@ -137,6 +166,7 @@
 }
 .ranking-number {
   font: var(--text-xs) var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .ranking-row strong {
@@ -150,6 +180,7 @@
 .ranking-row > span:nth-last-child(2) {
   margin-left: auto;
   font: 500 var(--text-base) var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .ranking-row > svg {
   color: var(--muted);
@@ -158,9 +189,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line-soft);
 }
 .market-scope-tabs {
   display: flex;
@@ -174,6 +206,7 @@
   color: var(--muted);
   font-size: var(--text-md);
   padding: 5px 0;
+  white-space: nowrap;
 }
 .market-scope-tabs button.active {
   color: var(--accent);
@@ -186,14 +219,14 @@
 .exchange-filters {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px 0;
+  gap: 6px;
+  padding: 6px 14px 0;
 }
 .exchange-filters button {
-  padding: 4px 10px;
-  font-size: var(--text-sm);
+  padding: 3px 9px;
+  font-size: var(--text-xs);
   color: var(--muted);
-  border-radius: 4px;
+  border-radius: var(--radius-chip);
 }
 .exchange-filters button.active {
   color: var(--accent);
@@ -206,10 +239,10 @@
 .quote-secondary-filters {
   display: flex;
   align-items: center;
-  gap: 17px;
-  padding: 8px 14px;
+  gap: 14px;
+  padding: 6px 14px 8px;
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 .contract-kind {
   display: flex;
@@ -220,8 +253,8 @@
   border-radius: 5px;
 }
 .contract-kind button {
-  padding: 5px 10px;
-  font-size: var(--text-sm);
+  padding: 4px 9px;
+  font-size: var(--text-xs);
   color: var(--muted);
   border-radius: 3px;
 }
@@ -271,11 +304,11 @@
   top: 0;
   z-index: 2;
   background: var(--raised);
-  padding: 11px 10px;
+  padding: 9px 10px;
   color: var(--secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   text-align: right;
-  font-weight: 400;
+  font-weight: 500;
   box-shadow: inset 0 -1px var(--shadow-color);
 }
 .quote-table th button {
@@ -298,9 +331,10 @@
 }
 .quote-table td,
 .tick-table td {
-  padding: 10px;
+  padding: 8px 10px;
   border-bottom: 1px solid var(--line-soft);
-  font: var(--text-base) var(--mono);
+  font: var(--text-sm) var(--mono);
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 .quote-table tr:hover {
@@ -376,7 +410,8 @@
 .watchlist-contract:focus-within .market-ai-inline,
 .watchlist-contract.selected .market-ai-inline {
   opacity: 1;
-  border-color: var(--warning);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .watchlist-contract {
   position: relative;
@@ -578,6 +613,7 @@
   position: relative;
   min-height: 34px;
   font: var(--text-base) var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .depth-row > :not(.depth-bar) {
   position: relative;
@@ -604,18 +640,20 @@
   position: absolute;
   right: 0;
   height: 22px;
-  background: var(--down-soft);
+  border-radius: 3px 0 0 3px;
+  background: var(--down-bar);
 }
 .ask .depth-bar {
-  background: var(--up-soft);
+  background: var(--up-bar);
 }
 .depth-spread {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
-  margin: 5px 0;
-  border-block: 1px dashed var(--line);
+  padding: 8px 16px;
+  margin: 4px 0;
+  background: var(--raised);
+  border-block: 1px solid var(--line-soft);
   color: var(--muted);
   font-size: var(--text-xs);
 }
@@ -623,8 +661,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--secondary);
-  font: 500 var(--text-base) var(--mono);
+  color: var(--ink);
+  font: 500 var(--text-sm) var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .depth-spread small {
   color: var(--muted);
@@ -650,6 +689,7 @@
 }
 .orderbook-summary strong {
   font: 500 var(--text-base) var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 .orderbook-foot {
   display: flex;
@@ -924,5 +964,13 @@
   .market-multi-workspace.with-research {
     grid-template-columns: minmax(0, 1fr) 310px;
     gap: 12px;
+  }
+}
+@media (max-width: 1220px) {
+  .market-overview-actions .snapshot {
+    display: none;
+  }
+  .market-search {
+    width: 156px;
   }
 }

@@ -6,7 +6,7 @@ export default function Modal({
   close,
   children,
   className = "",
-  eyebrow = "TIDE WORKSPACE",
+  eyebrow = "",
   closeLabel = "关闭对话框",
 }) {
   const dialog = useRef(null);
@@ -29,7 +29,7 @@ export default function Modal({
     >
       <div className="modal-header">
         <div>
-          <span className="eyebrow">{eyebrow}</span>
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           <h2 id={titleId}>{title}</h2>
         </div>
         <button

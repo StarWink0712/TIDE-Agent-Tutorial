@@ -4,7 +4,7 @@
 .assistant-view-chat {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 54px);
+  height: calc(100dvh - 48px);
   min-height: 650px;
 }
 .assistant-view-chat > .assistant-page-heading,
